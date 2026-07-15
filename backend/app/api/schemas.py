@@ -15,6 +15,10 @@ class RagQueryRequest(QueryRequest):
     top_k: int = Field(default=5, ge=1, le=50)
 
 
+class EvaluationRunRequest(BaseModel):
+    strategy: Literal["bm25", "hybrid"] = "hybrid"
+
+
 class ErrorBody(BaseModel):
     code: str
     message: str

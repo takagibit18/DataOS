@@ -13,7 +13,7 @@ from app.domain.contracts import (
 )
 from app.generation.providers import AnswerGenerator
 from app.orchestration.router import QueryRouter
-from app.retrieval.service import HybridRetriever
+from app.retrieval.service import HybridRetriever, RetrievalStrategy
 from app.semantic_layer.catalog import SemanticCatalog
 from app.structured_query.compiler import CompiledQuery, SafeSQLCompiler
 from app.structured_query.executor import ReadOnlyExecutor
@@ -33,6 +33,7 @@ class QueryOrchestrator:
         generator: AnswerGenerator,
         semantic_catalog: SemanticCatalog,
         retrieval_top_k: int = 5,
+        retrieval_strategy: RetrievalStrategy = "hybrid",
     ) -> None:
         self.router = router
         self.parser = parser
@@ -42,6 +43,7 @@ class QueryOrchestrator:
         self.generator = generator
         self.semantic_catalog = semantic_catalog
         self.retrieval_top_k = retrieval_top_k
+        self.retrieval_strategy = retrieval_strategy
 
     def query(self, question: str) -> QueryResponse:
         started = time.perf_counter()
@@ -105,7 +107,12 @@ class QueryOrchestrator:
 
     def _unstructured(self, question: str, stages: dict[str, float]) -> QueryResponse:
         retrieval_started = time.perf_counter()
-        hits = self.retriever.search(question, None, "hybrid", self.retrieval_top_k)
+        hits = self.retriever.search(
+            question,
+            None,
+            self.retrieval_strategy,
+            self.retrieval_top_k,
+        )
         stages["retrieve"] = self._elapsed(retrieval_started)
         generation_started = time.perf_counter()
         generated = self.generator.generate(question, hits)
@@ -135,7 +142,7 @@ class QueryOrchestrator:
         hits = self.retriever.search(
             question,
             filters or None,
-            "hybrid",
+            self.retrieval_strategy,
             self.retrieval_top_k,
         )
         stages["retrieve"] = self._elapsed(retrieval_started)

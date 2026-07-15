@@ -174,6 +174,19 @@ def test_irrelevant_question_returns_no_hits(retriever: HybridRetriever) -> None
     assert retriever.search("火星量子传送门专利编号", None, "hybrid", 3) == []
 
 
+def test_entity_overlap_alone_cannot_satisfy_missing_topic(
+    retriever: HybridRetriever,
+) -> None:
+    hits = retriever.search(
+        "星海数科是否获得火星量子传送专利？",
+        {"supplier_id": "supplier-stellar"},
+        "hybrid",
+        3,
+    )
+
+    assert hits == []
+
+
 def test_invalid_strategy_fails_closed(retriever: HybridRetriever) -> None:
     with pytest.raises(ValueError, match="strategy"):
         retriever.search("风险", None, "magic", 3)

@@ -6,8 +6,25 @@ from typing import Any
 from fastapi import APIRouter
 
 from app.api.dependencies import ServicesDep
+from app.api.schemas import EvaluationRunRequest
+from app.core.config import PROJECT_ROOT
+from app.evaluation.report import write_evaluation
+from app.evaluation.runner import EvaluationRun, EvaluationRunner
 
 router = APIRouter(tags=["evaluation"])
+
+
+@router.post("/evaluations", response_model=EvaluationRun, status_code=201)
+def run_evaluation(
+    payload: EvaluationRunRequest,
+    services: ServicesDep,
+) -> EvaluationRun:
+    run = EvaluationRunner.from_repository(PROJECT_ROOT).run(payload.strategy)
+    write_evaluation(
+        run,
+        services.settings.artifact_dir / "eval" / f"{payload.strategy}.json",
+    )
+    return run
 
 
 @router.get("/evaluations")

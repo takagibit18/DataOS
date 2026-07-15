@@ -9,6 +9,7 @@ import yaml
 
 from app.domain.contracts import RetrievedChunk
 from app.retrieval.bm25 import BM25Index
+from app.retrieval.focus import strict_focus_markers
 from app.retrieval.fusion import RankedItem, rrf_fuse
 from app.retrieval.rerank import DeterministicReranker, Reranker
 from app.retrieval.vector import HashVectorIndex
@@ -135,6 +136,18 @@ class HybridRetriever:
         candidate_ids = {
             chunk_id for chunk_id, chunk in self.chunks.items() if metadata_filter.matches(chunk)
         }
+        question_focus = strict_focus_markers(query)
+        if question_focus:
+            candidate_ids = {
+                chunk_id
+                for chunk_id in candidate_ids
+                if any(
+                    marker
+                    in f"{self.chunks[chunk_id].metadata.get('title', '')} "
+                    f"{self.chunks[chunk_id].text}"
+                    for marker in question_focus
+                )
+            }
         if not candidate_ids:
             return []
 

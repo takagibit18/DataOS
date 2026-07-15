@@ -195,3 +195,15 @@ def test_evaluations_endpoint_is_stable_before_runs_exist(client: TestClient) ->
 
     assert response.status_code == 200
     assert response.json() == {"items": []}
+
+
+def test_evaluation_endpoint_runs_and_persists_real_artifact(client: TestClient) -> None:
+    run = client.post("/api/v1/evaluations", json={"strategy": "bm25"})
+
+    assert run.status_code == 201
+    assert run.json()["strategy"] == "bm25"
+    assert len(run.json()["cases"]) >= 10
+    assert run.json()["configuration"]["corpus_chunks"] == 47
+
+    listing = client.get("/api/v1/evaluations")
+    assert [item["file_name"] for item in listing.json()["items"]] == ["bm25.json"]

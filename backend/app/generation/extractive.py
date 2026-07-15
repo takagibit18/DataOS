@@ -8,6 +8,7 @@ from typing import Any
 from app.domain.contracts import Citation, RetrievedChunk
 from app.generation.citations import validate_citations
 from app.generation.providers import GeneratedAnswer
+from app.retrieval.focus import focus_markers
 from app.retrieval.tokenize import tokenize
 from app.security.prompt import sanitize_evidence
 
@@ -25,7 +26,6 @@ class ExtractiveAnswerGenerator:
     """Select the most relevant safe evidence sentences and cite every one."""
 
     refusal = "现有文档中没有足够证据回答该问题。"
-
     def __init__(self, *, max_citations: int = 3, relative_threshold: float = 0.65) -> None:
         self.max_citations = max_citations
         self.relative_threshold = relative_threshold
@@ -39,20 +39,31 @@ class ExtractiveAnswerGenerator:
             return self._refusal("检索未返回满足阈值的证据。")
 
         question_tokens = set(tokenize(question))
+        question_focus = focus_markers(question)
         candidates: list[_Candidate] = []
         removed_count = 0
         for hit in hits:
             sanitized = sanitize_evidence(hit.text)
             removed_count += len(sanitized.removed_segments)
+            entity_tokens = self._entity_tokens(hit)
             for sentence_match in _SENTENCE.finditer(sanitized.text):
                 sentence = sentence_match.group(0).strip()
-                if not sentence:
+                if not sentence or len(sentence.rstrip("。！？!?")) < 8:
                     continue
-                overlap = len(question_tokens.intersection(tokenize(sentence)))
-                if overlap:
+                content_question_tokens = question_tokens - entity_tokens
+                content_sentence_tokens = set(tokenize(sentence)) - entity_tokens
+                overlap = len(content_question_tokens.intersection(content_sentence_tokens))
+                focus_matches = sum(marker in sentence for marker in question_focus)
+                if question_focus and focus_matches == 0:
+                    continue
+                if overlap >= 2 or focus_matches:
                     candidates.append(
                         _Candidate(
-                            relevance=float(overlap) + min(hit.score, 1.0),
+                            relevance=(
+                                float(overlap)
+                                + 2 * focus_matches
+                                + min(hit.score, 1.0)
+                            ),
                             hit=hit,
                             sentence=sentence,
                         )
@@ -115,6 +126,21 @@ class ExtractiveAnswerGenerator:
             page_number=int(page_number) if page_number is not None else None,
             section=_optional_string(metadata.get("section") or metadata.get("title")),
         )
+
+    @staticmethod
+    def _entity_tokens(hit: RetrievedChunk) -> set[str]:
+        values = (
+            hit.metadata.get("supplier_name"),
+            hit.metadata.get("supplier_name_raw"),
+            hit.metadata.get("product_name"),
+            hit.metadata.get("product_name_raw"),
+        )
+        return {
+            token
+            for value in values
+            if value is not None
+            for token in tokenize(str(value))
+        }
 
     def _refusal(self, reason: str) -> GeneratedAnswer:
         return GeneratedAnswer(

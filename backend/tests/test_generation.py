@@ -88,3 +88,40 @@ def test_generator_citation_carries_source_coordinates() -> None:
     assert citation.file_name == "security-test-report.md"
     assert citation.source_location == "section:安全测试"
     assert citation.supplier_id == "supplier-stellar"
+
+
+def test_generator_refuses_when_only_entity_name_overlaps() -> None:
+    hit = RetrievedChunk(
+        chunk_id="chunk-conflict-row",
+        document_id="doc-conflicts",
+        text="星海数科 | contract_amount | 18000000 | higher_source_priority",
+        score=0.9,
+        metadata={
+            "file_name": "source-conflicts.csv",
+            "source_location": "rows:1-end",
+        },
+    )
+
+    generated = ExtractiveAnswerGenerator().generate(
+        "星海数科是否已经获得火星量子传送专利？",
+        [hit],
+    )
+
+    assert generated.no_answer_reason
+    assert generated.citations == []
+
+
+def test_generator_selects_shortfall_fact_instead_of_report_heading() -> None:
+    hit = _hit(
+        "星图平台兼容性测试报告 v2.0\n"
+        "主要技术短板\n"
+        "旧版数据库驱动兼容性不足，代理适配后吞吐下降约 12%。"
+    )
+
+    generated = ExtractiveAnswerGenerator().generate(
+        "第二版测试报告中的主要技术短板是什么？",
+        [hit],
+    )
+
+    assert "旧版数据库驱动" in generated.answer
+    assert "12%" in generated.answer

@@ -417,7 +417,7 @@ Expected: endpoint success/error/upload/status/document/entity/metric/query/eval
 **Interfaces:**
 - Produces: `retrieval_metrics`, `answer_metrics`, `EvaluationRunner.run(strategy)`, `write_comparison`.
 
-- [ ] **Step 1: Write failing metric tests with hand-computed fixtures**
+- [x] **Step 1: Write failing metric tests with hand-computed fixtures**
 
 ```python
 def test_retrieval_metrics_match_hand_calculation():
@@ -427,19 +427,19 @@ def test_retrieval_metrics_match_hand_calculation():
     assert metrics.precision_at_1 == 0.0
 ```
 
-- [ ] **Step 2: Verify RED, implement metrics, verify GREEN**
+- [x] **Step 2: Verify RED, implement metrics, verify GREEN**
 
 Run: `python -m pytest backend/tests/test_evaluation.py -q`
 
 Expected first run: missing evaluation module; final run: MRR, Recall@K, Precision@1, evidence hit, false recall, answer/citation/refusal/SQL/router metrics pass.
 
-- [ ] **Step 3: Add ten-category golden cases and run baseline before optimization**
+- [x] **Step 3: Add ten-category golden cases and run baseline before optimization**
 
 Run: `python scripts/run_eval.py --strategy bm25 --output artifacts/eval/baseline.json`
 
 Expected: JSON contains dataset hash, seed, configuration, aggregate metrics and per-question results derived from the actual run.
 
-- [ ] **Step 4: Run the single-variable optimized experiment**
+- [x] **Step 4: Run the single-variable optimized experiment**
 
 Hypothesis: enabling local hash-vector recall, RRF and deterministic reranking improves evidence recall without increasing no-answer false recall. Run: `python scripts/run_eval.py --strategy hybrid --output artifacts/eval/optimized.json --compare artifacts/eval/baseline.json`.
 
