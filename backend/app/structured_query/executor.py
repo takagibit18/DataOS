@@ -47,6 +47,8 @@ class ReadOnlyExecutor:
                 finally:
                     if self.engine.dialect.name == "sqlite":
                         driver_connection.set_progress_handler(None, 0)
+                        connection.rollback()
+                        driver_connection.execute("PRAGMA query_only = OFF")
         except DBAPIError as error:
             raise QueryExecutionError("read-only query failed or exceeded its timeout") from error
 

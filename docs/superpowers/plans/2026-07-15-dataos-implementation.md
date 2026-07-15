@@ -371,7 +371,7 @@ Expected: structured, unstructured, hybrid, clarification and no-answer integrat
 **Interfaces:**
 - Produces: `create_app() -> FastAPI`; documented `/api/v1/health`, `/capabilities`, `/ingestions`, `/documents`, `/entities`, `/metrics`, `/query`, `/query/structured`, `/query/rag`, `/evaluations` endpoints.
 
-- [ ] **Step 1: Write failing API contract tests**
+- [x] **Step 1: Write failing API contract tests**
 
 ```python
 def test_query_endpoint_returns_traceable_contract(client):
@@ -387,17 +387,17 @@ def test_invalid_upload_has_uniform_error(client):
     assert set(response.json()["error"]) == {"code", "message", "details", "trace_id"}
 ```
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Run: `python -m pytest backend/tests/test_api.py -q`
 
 Expected: missing app factory.
 
-- [ ] **Step 3: Implement dependency wiring, middleware, routes and OpenAPI models**
+- [x] **Step 3: Implement dependency wiring, middleware, routes and OpenAPI models**
 
 Create application-scoped services, per-request DB sessions, trace propagation, structured logs, validation handlers and safe status codes. Never return stack traces, provider secrets or raw absolute upload paths.
 
-- [ ] **Step 4: Verify GREEN and OpenAPI endpoint coverage**
+- [x] **Step 4: Verify GREEN and OpenAPI endpoint coverage**
 
 Run: `python -m pytest backend/tests/test_api.py -q`
 

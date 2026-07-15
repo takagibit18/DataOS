@@ -33,4 +33,4 @@ def sanitize_evidence(text: str) -> SanitizedEvidence:
             removed.append(segment)
         else:
             safe.append(segment)
-    return SanitizedEvidence(text="".join(safe), removed_segments=tuple(removed))
+    return SanitizedEvidence(text="\n".join(safe), removed_segments=tuple(removed))
