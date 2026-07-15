@@ -91,7 +91,7 @@ Expected: all contract tests pass.
 - Consumes: `Database`.
 - Produces: `create_schema(engine)`, `seed_business_data(session, sample_dir) -> SeedSummary`, `SupplierRepository`, `DocumentRepository`, `IngestionRepository`.
 
-- [ ] **Step 1: Write failing relationship and seed tests**
+- [x] **Step 1: Write failing relationship and seed tests**
 
 ```python
 def test_seed_builds_complete_supplier_graph(session, sample_dir):
@@ -102,17 +102,17 @@ def test_seed_builds_complete_supplier_graph(session, sample_dir):
     assert session.scalar(select(func.count(Payment.id))) >= 15
 ```
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Run: `python -m pytest backend/tests/test_domain_and_seed.py -q`
 
 Expected: import failure for missing ORM models and seed service.
 
-- [ ] **Step 3: Implement all required entities and deterministic seed rows**
+- [x] **Step 3: Implement all required entities and deterministic seed rows**
 
 Create Supplier, ProductService, Evaluation, ProcurementProject, Contract, Payment, Department, Document, DocumentChunk, MetricDefinition, EntityAlias, DataSource, IngestionJob, IngestionFile, NormalizedValue, ConflictRecord and association tables. Use stable string IDs and explicit relationships; repeated seed execution must update or reuse rows rather than duplicate them.
 
-- [ ] **Step 4: Verify GREEN and idempotency**
+- [x] **Step 4: Verify GREEN and idempotency**
 
 Run: `python -m pytest backend/tests/test_domain_and_seed.py -q`
 
