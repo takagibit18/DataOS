@@ -130,7 +130,7 @@ Expected: graph, counts, relationships and repeat-seed tests pass.
 **Interfaces:**
 - Produces: `RuleCatalog.from_yaml(path)`, `Normalizer.normalize_entity/name/metric/enum/money/percentage/date`, `ConflictResolver.resolve(candidates) -> ConflictDecision`.
 
-- [ ] **Step 1: Write failing normalization tests**
+- [x] **Step 1: Write failing normalization tests**
 
 ```python
 @pytest.mark.parametrize("alias", ["星海数科", "星海数据科技有限公司", "Stellar Data"])
@@ -144,17 +144,17 @@ def test_units_and_conflicts_are_explainable(normalizer, resolver):
     assert decision.adopted_reason == "higher_source_priority"
 ```
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Run: `python -m pytest backend/tests/test_normalization.py -q`
 
 Expected: missing normalization modules.
 
-- [ ] **Step 3: Implement normalized values without prompt dependence**
+- [x] **Step 3: Implement normalized values without prompt dependence**
 
 Load aliases, metric synonyms, enum groups, currency multipliers and date formats from YAML. Preserve raw value, canonical value, source, source priority, update time, conflict state, adopted value and reason.
 
-- [ ] **Step 4: Verify GREEN**
+- [x] **Step 4: Verify GREEN**
 
 Run: `python -m pytest backend/tests/test_normalization.py -q`
 
