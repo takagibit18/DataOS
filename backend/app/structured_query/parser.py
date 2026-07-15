@@ -128,9 +128,17 @@ class LocalSemanticParser:
             "供应商排名",
         )
         numbered_suppliers = re.search(r"(?:前)?[一二两三四五六七八九十\d]+家供应商", text)
+        ranked_supplier = re.search(
+            r"(?:最高|最低|最多|最少|最大|最小)(?:的)?供应商",
+            text,
+        )
         if (
             "supplier" in metric.dimensions
-            and (any(marker in text for marker in supplier_markers) or numbered_suppliers)
+            and (
+                any(marker in text for marker in supplier_markers)
+                or numbered_suppliers
+                or ranked_supplier
+            )
             and "product_category" not in dimensions
         ):
             dimensions.append("supplier")

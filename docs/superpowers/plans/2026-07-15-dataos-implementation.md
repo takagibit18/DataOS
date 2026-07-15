@@ -316,7 +316,7 @@ Expected: BM25, vector, RRF, filter, reranker and below-threshold empty result t
 **Interfaces:**
 - Produces: `AnswerGenerator` Protocol, `ExtractiveAnswerGenerator.generate(question, hits)`, `validate_citations`, `QueryRouter.route`, `QueryOrchestrator.query`.
 
-- [ ] **Step 1: Write failing router and evidence tests**
+- [x] **Step 1: Write failing router and evidence tests**
 
 ```python
 @pytest.mark.parametrize(("question", "mode"), [
@@ -333,13 +333,13 @@ def test_prompt_injection_is_evidence_not_instruction(generator, malicious_hit):
     assert answer.citations
 ```
 
-- [ ] **Step 2: Verify RED, implement router/generator, verify GREEN**
+- [x] **Step 2: Verify RED, implement router/generator, verify GREEN**
 
 Run: `python -m pytest backend/tests/test_generation.py backend/tests/test_router.py -q`
 
 Expected first run: missing modules; final run: mode rules, injection filtering, citation coverage and refusal behavior pass.
 
-- [ ] **Step 3: Write failing end-to-end hybrid test**
+- [x] **Step 3: Write failing end-to-end hybrid test**
 
 ```python
 def test_hybrid_query_uses_structured_entity_to_filter_documents(orchestrator):
@@ -350,11 +350,11 @@ def test_hybrid_query_uses_structured_entity_to_filter_documents(orchestrator):
     assert {c.supplier_id for c in response.citations} == {response.structured_result.rows[0]["supplier_id"]}
 ```
 
-- [ ] **Step 4: Implement structured-first directed retrieval and unified response**
+- [x] **Step 4: Implement structured-first directed retrieval and unified response**
 
 Propagate trace ID and stage latency, preserve plan/SQL/result/hits/citations/warnings, and return CLARIFICATION or NO_ANSWER rather than fabricating values.
 
-- [ ] **Step 5: Verify GREEN**
+- [x] **Step 5: Verify GREEN**
 
 Run: `python -m pytest backend/tests/test_orchestration.py -q`
 
