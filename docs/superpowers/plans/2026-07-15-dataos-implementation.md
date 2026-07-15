@@ -220,7 +220,7 @@ Then write and run `backend/tests/test_ingestion.py`; expected initial failure b
 **Interfaces:**
 - Produces: `SemanticCatalog`, `LocalSemanticParser.parse(question)`, `QueryPlanValidator.validate(plan)`, `SafeSQLCompiler.compile(plan) -> CompiledQuery`, `ReadOnlyExecutor.execute(compiled) -> StructuredQueryResult`.
 
-- [ ] **Step 1: Write failing plan tests for metrics, dimensions, filters and time**
+- [x] **Step 1: Write failing plan tests for metrics, dimensions, filters and time**
 
 ```python
 def test_top_suppliers_in_first_half_2026(parser):
@@ -231,13 +231,13 @@ def test_top_suppliers_in_first_half_2026(parser):
     assert plan.limit == 3
 ```
 
-- [ ] **Step 2: Verify RED, implement parser/catalog, verify GREEN**
+- [x] **Step 2: Verify RED, implement parser/catalog, verify GREEN**
 
 Run: `python -m pytest backend/tests/test_semantic_query.py -q`
 
 Expected first run: missing semantic modules; final run: all supported demo patterns pass and ambiguous requests return a clarification error.
 
-- [ ] **Step 3: Write failing SQL compiler and rejection tests**
+- [x] **Step 3: Write failing SQL compiler and rejection tests**
 
 ```python
 def test_compiler_uses_bound_parameters(compiler, supplier_amount_plan):
@@ -251,11 +251,11 @@ def test_sql_auditor_rejects_unsafe_text(sql):
         audit_select(sql)
 ```
 
-- [ ] **Step 4: Implement controlled JOIN templates, audit and read-only timeout**
+- [x] **Step 4: Implement controlled JOIN templates, audit and read-only timeout**
 
 Compile only catalog-owned identifiers, bind every user value, append a bounded limit, reject comments/multiple statements/DDL/DML/PRAGMA/ATTACH and execute through a read-only SQLite connection with progress-handler timeout.
 
-- [ ] **Step 5: Verify GREEN with real seeded SQLite**
+- [x] **Step 5: Verify GREEN with real seeded SQLite**
 
 Run: `python -m pytest backend/tests/test_semantic_query.py backend/tests/test_sql_security.py -q`
 

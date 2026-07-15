@@ -1,0 +1,155 @@
+version: "1.0"
+
+sources:
+  evaluations:
+    from_clause: evaluations e
+    time_expression: e.evaluation_date
+    filters:
+      supplier_id: e.supplier_id
+      department_id: e.department_id
+      product_id: e.product_id
+  contracts:
+    from_clause: contracts c
+    time_expression: c.signed_date
+    filters:
+      supplier_id: c.supplier_id
+      department_id: c.department_id
+  payments:
+    from_clause: payments p
+    joins:
+      - JOIN contracts c ON p.contract_id = c.id
+    time_expression: p.payment_date
+    filters:
+      supplier_id: c.supplier_id
+      department_id: c.department_id
+  supplier_products:
+    from_clause: supplier_product sp
+    filters:
+      supplier_id: sp.supplier_id
+      product_id: sp.product_id
+
+metrics:
+  overall_score:
+    display_name: 综合评分
+    source: evaluations
+    expression: e.overall_score
+    default_aggregation: AVG
+    allowed_aggregations: [AVG, MIN, MAX]
+    dimensions: [supplier, product_category, department]
+    synonyms: [综合评分, 综合得分, 总评分, overall_score]
+  technical_score:
+    display_name: 技术评分
+    source: evaluations
+    expression: e.technical_score
+    default_aggregation: AVG
+    allowed_aggregations: [AVG, MIN, MAX]
+    dimensions: [supplier, product_category, department]
+    synonyms: [技术评分, 技术得分, 技术能力分, technical_score]
+  delivery_score:
+    display_name: 交付评分
+    source: evaluations
+    expression: e.delivery_score
+    default_aggregation: AVG
+    allowed_aggregations: [AVG, MIN, MAX]
+    dimensions: [supplier, product_category, department]
+    synonyms: [交付评分, 交付得分, 履约评分, delivery_score]
+  contract_amount:
+    display_name: 合同金额
+    source: contracts
+    expression: c.amount
+    default_aggregation: SUM
+    allowed_aggregations: [SUM, MIN, MAX]
+    dimensions: [supplier, department]
+    synonyms: [合同金额, 合同总金额, 合同总额, 签约金额, contract_amount]
+  payment_amount:
+    display_name: 已付款金额
+    source: payments
+    expression: p.amount
+    default_aggregation: SUM
+    allowed_aggregations: [SUM, MIN, MAX]
+    dimensions: [supplier, department]
+    synonyms: [已付款金额, 付款金额, 实付金额, 支付金额, payment_amount]
+  supplier_count:
+    display_name: 供应商数量
+    source: supplier_products
+    expression: sp.supplier_id
+    distinct: true
+    default_aggregation: COUNT
+    allowed_aggregations: [COUNT]
+    dimensions: [product_category]
+    synonyms: [供应商数量, 供应商数, 多少家供应商, supplier_count]
+
+dimensions:
+  supplier:
+    display_name: 供应商
+    synonyms: [各供应商, 每家供应商, 供应商排名, 哪家供应商]
+    sources:
+      evaluations:
+        joins:
+          - JOIN suppliers s ON e.supplier_id = s.id
+        columns:
+          supplier_id: s.id
+          supplier: s.canonical_name
+        group_by: [s.id, s.canonical_name]
+      contracts:
+        joins:
+          - JOIN suppliers s ON c.supplier_id = s.id
+        columns:
+          supplier_id: s.id
+          supplier: s.canonical_name
+        group_by: [s.id, s.canonical_name]
+      payments:
+        joins:
+          - JOIN suppliers s ON c.supplier_id = s.id
+        columns:
+          supplier_id: s.id
+          supplier: s.canonical_name
+        group_by: [s.id, s.canonical_name]
+      supplier_products:
+        joins:
+          - JOIN suppliers s ON sp.supplier_id = s.id
+        columns:
+          supplier_id: s.id
+          supplier: s.canonical_name
+        group_by: [s.id, s.canonical_name]
+  department:
+    display_name: 部门
+    synonyms: [各部门, 每个部门, 哪个部门, 部门]
+    sources:
+      evaluations:
+        joins:
+          - JOIN departments d ON e.department_id = d.id
+        columns:
+          department_id: d.id
+          department: d.name
+        group_by: [d.id, d.name]
+      contracts:
+        joins:
+          - JOIN departments d ON c.department_id = d.id
+        columns:
+          department_id: d.id
+          department: d.name
+        group_by: [d.id, d.name]
+      payments:
+        joins:
+          - JOIN departments d ON c.department_id = d.id
+        columns:
+          department_id: d.id
+          department: d.name
+        group_by: [d.id, d.name]
+  product_category:
+    display_name: 产品类别
+    synonyms: [各产品类别, 每个产品类别, 产品类别, 产品品类, 品类]
+    sources:
+      evaluations:
+        joins:
+          - JOIN product_services ps ON e.product_id = ps.id
+        columns:
+          product_category: ps.category
+        group_by: [ps.category]
+      supplier_products:
+        joins:
+          - JOIN product_services ps ON sp.product_id = ps.id
+        columns:
+          product_category: ps.category
+        group_by: [ps.category]
