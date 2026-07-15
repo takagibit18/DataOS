@@ -30,9 +30,7 @@ _FORBIDDEN_KEYWORDS = re.compile(
     r"load|pragma|reindex|release|replace|rollback|savepoint|truncate|update|vacuum)\b",
     re.IGNORECASE,
 )
-_FORBIDDEN_FUNCTIONS = re.compile(
-    r"\b(?:load_extension|readfile|writefile)\s*\(", re.IGNORECASE
-)
+_FORBIDDEN_FUNCTIONS = re.compile(r"\b(?:load_extension|readfile|writefile)\s*\(", re.IGNORECASE)
 _TABLE_REFERENCE = re.compile(r"\b(?:from|join)\s+([a-z_][a-z0-9_]*)", re.IGNORECASE)
 
 

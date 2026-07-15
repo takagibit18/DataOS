@@ -127,9 +127,7 @@ class EvaluationRunner:
                     strategy,
                     top_k,
                 )
-                results = [
-                    self._evaluate_case(case, router, orchestrator, top_k) for case in cases
-                ]
+                results = [self._evaluate_case(case, router, orchestrator, top_k) for case in cases]
             finally:
                 engine.dispose()
 
@@ -344,34 +342,20 @@ class EvaluationRunner:
         ]
         return AggregateMetrics(
             mrr=_mean([result.retrieval.mrr for result in retrieval_cases]),
-            recall_at_k=_mean(
-                [result.retrieval.recall_at_k for result in retrieval_cases]
-            ),
-            precision_at_1=_mean(
-                [result.retrieval.precision_at_1 for result in retrieval_cases]
-            ),
-            evidence_hit_rate=_mean(
-                [result.retrieval.evidence_hit for result in retrieval_cases]
-            ),
-            false_recall_rate=_mean(
-                [result.retrieval.false_recall for result in refusal_cases]
-            ),
+            recall_at_k=_mean([result.retrieval.recall_at_k for result in retrieval_cases]),
+            precision_at_1=_mean([result.retrieval.precision_at_1 for result in retrieval_cases]),
+            evidence_hit_rate=_mean([result.retrieval.evidence_hit for result in retrieval_cases]),
+            false_recall_rate=_mean([result.retrieval.false_recall for result in refusal_cases]),
             answer_keyword_recall=_mean(
                 [result.answer_metrics.answer_keyword_recall for result in results]
             ),
             citation_precision=_mean(
                 [result.answer_metrics.citation_precision for result in results]
             ),
-            refusal_accuracy=_mean(
-                [result.answer_metrics.refusal_accuracy for result in results]
-            ),
+            refusal_accuracy=_mean([result.answer_metrics.refusal_accuracy for result in results]),
             sql_safety=_mean([result.answer_metrics.sql_safety for result in results]),
-            router_accuracy=_mean(
-                [result.answer_metrics.router_accuracy for result in results]
-            ),
-            mode_accuracy=_mean(
-                [result.answer_metrics.mode_accuracy for result in results]
-            ),
+            router_accuracy=_mean([result.answer_metrics.router_accuracy for result in results]),
+            mode_accuracy=_mean([result.answer_metrics.mode_accuracy for result in results]),
             case_pass_rate=_mean([float(result.passed) for result in results]),
         )
 

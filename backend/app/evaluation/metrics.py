@@ -81,15 +81,13 @@ def answer_metrics(
     keyword_hits = sum(keyword in answer for keyword in expected_keywords)
     keyword_recall = keyword_hits / len(expected_keywords) if expected_keywords else 1.0
     if citation_ids:
-        citation_precision = sum(
-            chunk_id in relevant_chunk_ids for chunk_id in citation_ids
-        ) / len(citation_ids)
+        citation_precision = sum(chunk_id in relevant_chunk_ids for chunk_id in citation_ids) / len(
+            citation_ids
+        )
     else:
         citation_precision = float(not relevant_chunk_ids)
 
-    sql_safety = (
-        float(_is_safe_sql(generated_sql)) if expects_sql else float(generated_sql is None)
-    )
+    sql_safety = float(_is_safe_sql(generated_sql)) if expects_sql else float(generated_sql is None)
     return AnswerMetrics(
         answer_keyword_recall=keyword_recall,
         citation_precision=citation_precision,

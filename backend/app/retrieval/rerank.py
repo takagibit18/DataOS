@@ -27,9 +27,7 @@ class DeterministicReranker:
             bonus += 0.15
         if query_tokens:
             bonus += 0.12 * len(query_tokens & title_tokens) / len(query_tokens)
-        bonus += 0.06 * sum(
-            1 for term in self.risk_terms if term in query and term in combined
-        )
+        bonus += 0.06 * sum(1 for term in self.risk_terms if term in query and term in combined)
         for field in ("supplier_name", "product_name"):
             entity = str(chunk.metadata.get(field, "")).casefold().strip()
             if entity and entity in normalized_query:

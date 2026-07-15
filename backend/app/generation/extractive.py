@@ -26,6 +26,7 @@ class ExtractiveAnswerGenerator:
     """Select the most relevant safe evidence sentences and cite every one."""
 
     refusal = "现有文档中没有足够证据回答该问题。"
+
     def __init__(self, *, max_citations: int = 3, relative_threshold: float = 0.65) -> None:
         self.max_citations = max_citations
         self.relative_threshold = relative_threshold
@@ -59,11 +60,7 @@ class ExtractiveAnswerGenerator:
                 if overlap >= 2 or focus_matches:
                     candidates.append(
                         _Candidate(
-                            relevance=(
-                                float(overlap)
-                                + 2 * focus_matches
-                                + min(hit.score, 1.0)
-                            ),
+                            relevance=(float(overlap) + 2 * focus_matches + min(hit.score, 1.0)),
                             hit=hit,
                             sentence=sentence,
                         )
@@ -117,9 +114,7 @@ class ExtractiveAnswerGenerator:
             chunk_id=candidate.hit.chunk_id,
             document_id=candidate.hit.document_id,
             file_name=str(metadata.get("file_name", candidate.hit.document_id)),
-            source_location=str(
-                metadata.get("source_location", f"chunk:{candidate.hit.chunk_id}")
-            ),
+            source_location=str(metadata.get("source_location", f"chunk:{candidate.hit.chunk_id}")),
             quote=candidate.sentence,
             supplier_id=_optional_string(metadata.get("supplier_id")),
             product_id=_optional_string(metadata.get("product_id")),
@@ -135,12 +130,7 @@ class ExtractiveAnswerGenerator:
             hit.metadata.get("product_name"),
             hit.metadata.get("product_name_raw"),
         )
-        return {
-            token
-            for value in values
-            if value is not None
-            for token in tokenize(str(value))
-        }
+        return {token for value in values if value is not None for token in tokenize(str(value))}
 
     def _refusal(self, reason: str) -> GeneratedAnswer:
         return GeneratedAnswer(

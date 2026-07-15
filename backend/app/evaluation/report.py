@@ -34,9 +34,7 @@ def write_comparison(
     false_recall_delta = (
         optimized.aggregate.false_recall_rate - baseline.aggregate.false_recall_rate
     )
-    precision_delta = (
-        optimized.aggregate.precision_at_1 - baseline.aggregate.precision_at_1
-    )
+    precision_delta = optimized.aggregate.precision_at_1 - baseline.aggregate.precision_at_1
     adopted = recall_delta > 0 and false_recall_delta <= 0
     if adopted:
         reason = "Recall@K 实测提升，且无答案误召回率未上升。"

@@ -34,9 +34,7 @@ class BM25Index:
             self.document_frequencies.update(frequencies.keys())
         self.document_count = len(self.term_frequencies)
         self.average_length = (
-            sum(self.document_lengths.values()) / self.document_count
-            if self.document_count
-            else 0
+            sum(self.document_lengths.values()) / self.document_count if self.document_count else 0
         )
 
     def search(

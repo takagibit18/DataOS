@@ -12,7 +12,9 @@ from app.evaluation.runner import EvaluationRun, EvaluationRunner  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run the deterministic DataOS evaluation")
+    parser = argparse.ArgumentParser(
+        description="Run the deterministic DataOS evaluation"
+    )
     parser.add_argument("--strategy", choices=("bm25", "hybrid"), required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--compare", type=Path)
@@ -32,8 +34,12 @@ def main() -> int:
         f"false_recall_rate={run.aggregate.false_recall_rate:.4f}"
     )
     if args.compare is not None:
-        compare_path = args.compare if args.compare.is_absolute() else ROOT / args.compare
-        baseline = EvaluationRun.model_validate_json(compare_path.read_text(encoding="utf-8"))
+        compare_path = (
+            args.compare if args.compare.is_absolute() else ROOT / args.compare
+        )
+        baseline = EvaluationRun.model_validate_json(
+            compare_path.read_text(encoding="utf-8")
+        )
         report_path = args.report or output.with_name("comparison.md")
         if not report_path.is_absolute():
             report_path = ROOT / report_path

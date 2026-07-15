@@ -4,7 +4,7 @@ PYTHON ?= .venv/Scripts/python.exe
 
 setup:
 	$(PYTHON) -m pip install -e "backend[dev]"
-	cd frontend && npm install
+	npm --prefix frontend ci
 
 seed:
 	$(PYTHON) scripts/seed.py --reset
@@ -15,14 +15,17 @@ test:
 
 eval:
 	$(PYTHON) scripts/run_eval.py --strategy bm25 --output artifacts/eval/baseline.json
-	$(PYTHON) scripts/run_eval.py --strategy hybrid --output artifacts/eval/optimized.json --compare artifacts/eval/baseline.json
+	$(PYTHON) scripts/run_eval.py --strategy hybrid --output artifacts/eval/optimized.json --compare artifacts/eval/baseline.json --report artifacts/eval/comparison.md
 
 run:
-	$(PYTHON) -m uvicorn app.main:app --app-dir backend --reload --port 8000
+	$(PYTHON) scripts/run_local.py
 
 lint:
 	$(PYTHON) -m ruff format --check backend scripts
 	$(PYTHON) -m ruff check backend scripts
 	$(PYTHON) -m mypy --config-file backend/pyproject.toml backend/app scripts
+	npm --prefix frontend run lint
+	npm --prefix frontend run typecheck
 
-check: lint test eval
+check:
+	$(PYTHON) scripts/check.py

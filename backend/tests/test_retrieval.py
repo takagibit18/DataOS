@@ -109,9 +109,7 @@ def test_rrf_fusion_rewards_items_present_in_both_rankings() -> None:
 def test_metadata_filter_handles_scalar_and_collection_fields(
     chunks: list[RetrievedChunk],
 ) -> None:
-    metadata_filter = MetadataFilter(
-        {"supplier_id": "supplier-stellar", "access_tags": "risk"}
-    )
+    metadata_filter = MetadataFilter({"supplier_id": "supplier-stellar", "access_tags": "risk"})
 
     assert metadata_filter.matches(chunks[0])
     assert not metadata_filter.matches(chunks[1])
@@ -142,9 +140,7 @@ def test_hybrid_retrieval_filters_supplier_and_promotes_risk(
     assert hits[0].chunk_id == "chunk-stellar-test-v2-risk"
     assert all(hit.metadata["supplier_id"] == "supplier-stellar" for hit in hits)
     assert hits[0].score_breakdown["rerank"] > 0
-    assert {"bm25", "vector", "rrf", "rerank", "final"} <= set(
-        hits[0].score_breakdown
-    )
+    assert {"bm25", "vector", "rrf", "rerank", "final"} <= set(hits[0].score_breakdown)
 
 
 @pytest.mark.parametrize("strategy", ["bm25", "vector", "hybrid"])

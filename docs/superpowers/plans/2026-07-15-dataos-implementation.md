@@ -500,7 +500,7 @@ Expected: component tests pass, TypeScript exits 0 and `frontend/dist` is create
 **Interfaces:**
 - Produces: `make setup`, `make seed`, `make test`, `make eval`, `make run`, `make check`; PowerShell equivalents for Windows.
 
-- [ ] **Step 1: Write failing end-to-end demo flow test**
+- [x] **Step 1: Write failing end-to-end demo flow test**
 
 ```python
 def test_fresh_database_demo_flow(tmp_path):
@@ -510,17 +510,17 @@ def test_fresh_database_demo_flow(tmp_path):
     assert result.query_modes == {"STRUCTURED", "UNSTRUCTURED", "HYBRID", "NO_ANSWER"}
 ```
 
-- [ ] **Step 2: Verify RED, implement scripts and verify GREEN**
+- [x] **Step 2: Verify RED, implement scripts and verify GREEN**
 
 Run: `python -m pytest backend/tests/test_demo_flow.py -q`.
 
 Expected first run: missing demo runner; final run: fresh-db seed, ingestion, indexing and four query modes pass.
 
-- [ ] **Step 3: Write complete documentation from actual contracts and artifacts**
+- [x] **Step 3: Write complete documentation from actual contracts and artifacts**
 
 Include Mermaid architecture/data-flow diagrams, entity relationships, metric formulas, safe compilation, parser degradation, retrieval scoring, evaluation configuration, API examples, preset demo script, synthetic-data disclaimer, fully offline capabilities, optional adapters and exact provenance of displayed metrics.
 
-- [ ] **Step 4: Validate deployment configuration**
+- [x] **Step 4: Validate deployment configuration**
 
 Run: `docker compose config` and, if the daemon is available, `docker compose build` with a bounded timeout. Record any environment-only limitation with its exact command output; local execution remains authoritative.
 

@@ -142,8 +142,7 @@ class HybridRetriever:
                 chunk_id
                 for chunk_id in candidate_ids
                 if any(
-                    marker
-                    in f"{self.chunks[chunk_id].metadata.get('title', '')} "
+                    marker in f"{self.chunks[chunk_id].metadata.get('title', '')} "
                     f"{self.chunks[chunk_id].text}"
                     for marker in question_focus
                 )
@@ -194,6 +193,4 @@ class HybridRetriever:
         if not ranking:
             return {}
         maximum = max(item.score for item in ranking)
-        return {
-            item.chunk_id: item.score / maximum if maximum else 0.0 for item in ranking
-        }
+        return {item.chunk_id: item.score / maximum if maximum else 0.0 for item in ranking}

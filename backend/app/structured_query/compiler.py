@@ -63,9 +63,7 @@ class SafeSQLCompiler:
                     params[parameter] = value
                 where_parts.append(f"{expression} IN ({', '.join(placeholders)})")
             else:
-                operator = {"eq": "=", "ne": "!=", "gte": ">=", "lte": "<="}[
-                    query_filter.operator
-                ]
+                operator = {"eq": "=", "ne": "!=", "gte": ">=", "lte": "<="}[query_filter.operator]
                 where_parts.append(f"{expression} {operator} :{base_name}")
                 params[base_name] = query_filter.value
 

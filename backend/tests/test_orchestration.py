@@ -122,9 +122,7 @@ def test_unstructured_query_returns_grounded_citation(
 
     assert response.query_mode is QueryMode.UNSTRUCTURED
     assert "字段级血缘" in response.answer
-    assert [citation.chunk_id for citation in response.citations] == [
-        "chunk-stellar-strength"
-    ]
+    assert [citation.chunk_id for citation in response.citations] == ["chunk-stellar-strength"]
     assert response.retrieved_chunks
 
 
@@ -140,9 +138,7 @@ def test_hybrid_query_uses_structured_entity_to_filter_documents(
     supplier_id = response.structured_result.rows[0]["supplier_id"]
     assert supplier_id == "supplier-cloudridge"
     assert {citation.supplier_id for citation in response.citations} == {supplier_id}
-    assert all(
-        hit.metadata["supplier_id"] == supplier_id for hit in response.retrieved_chunks
-    )
+    assert all(hit.metadata["supplier_id"] == supplier_id for hit in response.retrieved_chunks)
 
 
 def test_ambiguous_metric_returns_clarification(orchestrator: QueryOrchestrator) -> None:
@@ -166,6 +162,4 @@ def test_response_has_trace_and_stage_latency(orchestrator: QueryOrchestrator) -
 
     assert len(response.trace_id) == 32
     assert response.latency.total_ms >= 0
-    assert {"route", "semantic_parse", "sql_compile", "sql_execute"} <= set(
-        response.latency.stages
-    )
+    assert {"route", "semantic_parse", "sql_compile", "sql_execute"} <= set(response.latency.stages)
