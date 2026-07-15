@@ -276,7 +276,7 @@ Expected: plans, generated SQL, parameters, real numeric results and every rejec
 **Interfaces:**
 - Produces: `BM25Index`, `HashVectorIndex`, `rrf_fuse`, `MetadataFilter`, `Reranker` Protocol, `DeterministicReranker`, `HybridRetriever.search(query, filters, strategy, top_k)`.
 
-- [ ] **Step 1: Write failing independent and hybrid retrieval tests**
+- [x] **Step 1: Write failing independent and hybrid retrieval tests**
 
 ```python
 def test_hybrid_retrieval_filters_supplier_and_promotes_risk(retriever):
@@ -286,17 +286,17 @@ def test_hybrid_retrieval_filters_supplier_and_promotes_risk(retriever):
     assert hits[0].score_breakdown["rerank"] > 0
 ```
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Run: `python -m pytest backend/tests/test_retrieval.py -q`
 
 Expected: retrieval imports fail.
 
-- [ ] **Step 3: Implement deterministic indexes and explainable score breakdown**
+- [x] **Step 3: Implement deterministic indexes and explainable score breakdown**
 
 Use Chinese character bigrams plus English/number tokens; BM25 stores document frequencies; hash vectors use SHA-256-derived fixed buckets; RRF uses fixed `k=60`; metadata filtering happens before final selection; reranker rewards entity/title/risk-term overlap.
 
-- [ ] **Step 4: Verify GREEN including no-answer threshold**
+- [x] **Step 4: Verify GREEN including no-answer threshold**
 
 Run: `python -m pytest backend/tests/test_retrieval.py -q`
 
