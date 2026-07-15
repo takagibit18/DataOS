@@ -459,7 +459,7 @@ Expected: optimized JSON and Markdown comparison record metric deltas, adoption 
 - Consumes: FastAPI JSON contracts.
 - Produces: accessible routes/tabs for 智能问数、数据接入、评估实验.
 
-- [ ] **Step 1: Write failing component tests before components**
+- [x] **Step 1: Write failing component tests before components**
 
 ```tsx
 it('shows mode, confidence, SQL, structured rows and citations', () => {
@@ -471,17 +471,17 @@ it('shows mode, confidence, SQL, structured rows and citations', () => {
 })
 ```
 
-- [ ] **Step 2: Install dependencies and verify RED**
+- [x] **Step 2: Install dependencies and verify RED**
 
 Run: `npm --prefix frontend install` then `npm --prefix frontend test -- --run`.
 
 Expected: tests fail because pages and components are missing.
 
-- [ ] **Step 3: Implement typed API client, shell and three responsive pages**
+- [x] **Step 3: Implement typed API client, shell and three responsive pages**
 
 Question page renders presets, answer, mode, confidence, plan, SQL, table, citations, warnings and refusal; ingestion page uploads, polls status and previews normalized lineage; evaluation page runs/loads real artifacts, metrics, per-case results, failures and comparison.
 
-- [ ] **Step 4: Verify GREEN, type-check and production build**
+- [x] **Step 4: Verify GREEN, type-check and production build**
 
 Run: `npm --prefix frontend test -- --run`, `npm --prefix frontend run typecheck`, `npm --prefix frontend run build`.
 

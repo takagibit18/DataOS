@@ -38,12 +38,5 @@ def list_evaluations(services: ServicesDep) -> dict[str, list[dict[str, Any]]]:
             payload = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        items.append(
-            {
-                "file_name": path.name,
-                "strategy": payload.get("strategy"),
-                "aggregate": payload.get("aggregate", {}),
-                "dataset_hash": payload.get("dataset_hash"),
-            }
-        )
+        items.append({"file_name": path.name, **payload})
     return {"items": items}

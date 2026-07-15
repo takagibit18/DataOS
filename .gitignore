@@ -18,6 +18,7 @@ artifacts/runtime/
 frontend/node_modules/
 frontend/dist/
 frontend/coverage/
+*.tsbuildinfo
 node_modules/
 tmp/
 artifacts/qa/
