@@ -534,28 +534,28 @@ Run: `docker compose config` and, if the daemon is available, `docker compose bu
 - Consumes every earlier deliverable.
 - Produces reproducible evidence for all final claims.
 
-- [ ] **Step 1: Run format, lint and type gates**
+- [x] **Step 1: Run format, lint and type gates**
 
 Run: `python -m ruff format --check backend scripts`, `python -m ruff check backend scripts`, `python -m mypy backend/app scripts`, `npm --prefix frontend run lint`, `npm --prefix frontend run typecheck`.
 
 Expected: every command exits 0; any defect gets a failing regression test before correction when it changes behavior.
 
-- [ ] **Step 2: Run full tests and production build**
+- [x] **Step 2: Run full tests and production build**
 
 Run: `python -m pytest backend/tests -q`, `npm --prefix frontend test -- --run`, `npm --prefix frontend run build`.
 
 Expected: zero failed tests and successful production bundle.
 
-- [ ] **Step 3: Recreate data and rerun both evaluations from a clean local database**
+- [x] **Step 3: Recreate data and rerun both evaluations from a clean local database**
 
 Run: `python scripts/seed.py --reset`, baseline command, optimized command, and `python scripts/smoke_demo.py`.
 
 Expected: five source formats ingest, all four terminal query outcomes are demonstrated, and artifacts contain fresh timestamps plus the same dataset hash.
 
-- [ ] **Step 4: Audit safety and completeness**
+- [x] **Step 4: Audit safety and completeness**
 
 Run repository scans for credential patterns, unsafe SQL execution, real-company/confidential markers, unresolved implementation markers, empty docs and untracked generated secrets. Compare every requirement in the design spec with code, tests, artifacts or documentation evidence.
 
-- [ ] **Step 5: Record only fresh verified results**
+- [x] **Step 5: Record only fresh verified results**
 
 Write command, exit code, duration, test counts, build status, evaluation metrics, baseline/optimized deltas, local fallbacks and optional external limitations to verification artifacts and the README. Final handoff cites those exact results and no estimated metric.

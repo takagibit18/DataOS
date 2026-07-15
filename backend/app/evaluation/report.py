@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -17,8 +19,10 @@ class ComparisonDecision(BaseModel):
 
 def write_evaluation(run: EvaluationRun, output: Path) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
+    payload = run.model_dump(mode="json")
+    payload["generated_at"] = datetime.now(UTC).isoformat()
     output.write_text(
-        run.model_dump_json(indent=2),
+        json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
 
@@ -56,9 +60,12 @@ def write_comparison(
         "evidence_hit_rate",
         "false_recall_rate",
         "answer_keyword_recall",
+        "answer_correctness",
         "citation_precision",
+        "citation_coverage",
         "refusal_accuracy",
         "sql_safety",
+        "sql_execution_success",
         "router_accuracy",
         "mode_accuracy",
         "case_pass_rate",
@@ -66,6 +73,9 @@ def write_comparison(
     lines = [
         "# DataOS 检索实验对比",
         "",
+        "- 实验名称：`hybrid-retrieval-v1`",
+        "- 实验假设：启用本地向量、RRF 与确定性重排后，Recall@K 将提升，且无答案误召回率不增加。",
+        f"- 报告生成时间：`{datetime.now(UTC).isoformat()}`",
         f"- 黄金集哈希：`{baseline.dataset_hash}`",
         f"- 固定随机种子：`{baseline.seed}`",
         f"- 基线：`{baseline.strategy}`，处理栈 `{baseline.configuration['retrieval_components']}`",
@@ -73,6 +83,8 @@ def write_comparison(
             f"- 优化：`{optimized.strategy}`，处理栈 "
             f"`{optimized.configuration['retrieval_components']}`"
         ),
+        "- 固定条件：相同语料、黄金集、K、阈值、路由器与抽取式生成器。",
+        "- 主要变量：候选检索与排序处理栈。",
         "",
         "| 指标 | 基线 | 优化 | 差值 |",
         "|---|---:|---:|---:|",

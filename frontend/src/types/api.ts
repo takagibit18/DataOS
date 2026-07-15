@@ -118,9 +118,12 @@ export interface RetrievalMetrics {
 
 export interface AnswerMetrics {
   answer_keyword_recall: number;
+  answer_correctness: number;
   citation_precision: number;
+  citation_coverage: number;
   refusal_accuracy: number;
   sql_safety: number;
+  sql_execution_success: number;
   router_accuracy: number;
   mode_accuracy: number;
 }
@@ -150,9 +153,12 @@ export interface AggregateMetrics {
   evidence_hit_rate: number;
   false_recall_rate: number;
   answer_keyword_recall: number;
+  answer_correctness: number;
   citation_precision: number;
+  citation_coverage: number;
   refusal_accuracy: number;
   sql_safety: number;
+  sql_execution_success: number;
   router_accuracy: number;
   mode_accuracy: number;
   case_pass_rate: number;
@@ -160,6 +166,7 @@ export interface AggregateMetrics {
 
 export interface EvaluationRun {
   file_name?: string;
+  generated_at?: string;
   dataset_hash: string;
   seed: number;
   strategy: "bm25" | "hybrid";

@@ -61,8 +61,12 @@ async def create_ingestion(
     paths: list[Path] = []
     try:
         for index, (_upload, content, safe_name) in enumerate(prepared):
-            path = (staging / f"{index:03d}-{safe_name}").resolve()
-            if staging not in path.parents:
+            slot = (staging / f"{index:03d}").resolve()
+            if staging not in slot.parents:
+                raise ApiError(400, "INVALID_FILE_PATH", "上传文件名未通过安全校验。")
+            slot.mkdir(parents=True, exist_ok=True)
+            path = (slot / safe_name).resolve()
+            if slot not in path.parents:
                 raise ApiError(400, "INVALID_FILE_PATH", "上传文件名未通过安全校验。")
             path.write_bytes(content)
             paths.append(path)
@@ -95,6 +99,8 @@ async def create_ingestion(
     finally:
         for path in paths:
             path.unlink(missing_ok=True)
+            with suppress(OSError):
+                path.parent.rmdir()
         with suppress(OSError):
             staging.rmdir()
 

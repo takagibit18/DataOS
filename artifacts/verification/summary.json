@@ -1,0 +1,385 @@
+{
+  "generated_at": "2026-07-15T21:09:29.289426+00:00",
+  "status": "passed_with_optional_limitations",
+  "required_failures": [],
+  "commands": [
+    {
+      "name": "ruff_format",
+      "command": [
+        "<repo>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "backend",
+        "scripts"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 0.252,
+      "note": null,
+      "passed": true
+    },
+    {
+      "name": "ruff_lint",
+      "command": [
+        "<repo>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "backend",
+        "scripts"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 0.246,
+      "note": null,
+      "passed": true
+    },
+    {
+      "name": "mypy",
+      "command": [
+        "<repo>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "--config-file",
+        "backend/pyproject.toml",
+        "backend/app",
+        "scripts"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 1.411,
+      "note": null,
+      "passed": true
+    },
+    {
+      "name": "frontend_lint",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "--prefix",
+        "frontend",
+        "run",
+        "lint"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 7.07,
+      "note": null,
+      "passed": true
+    },
+    {
+      "name": "frontend_typecheck",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "--prefix",
+        "frontend",
+        "run",
+        "typecheck"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 2.357,
+      "note": null,
+      "passed": true
+    },
+    {
+      "name": "backend_tests",
+      "command": [
+        "<repo>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "backend/tests",
+        "-q"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 22.719,
+      "note": null,
+      "passed": true
+    },
+    {
+      "name": "frontend_tests",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "--prefix",
+        "frontend",
+        "test",
+        "--",
+        "--run"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 10.407,
+      "note": null,
+      "passed": true
+    },
+    {
+      "name": "frontend_build",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "--prefix",
+        "frontend",
+        "run",
+        "build"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 2.945,
+      "note": null,
+      "passed": true
+    },
+    {
+      "name": "seed_fresh_database",
+      "command": [
+        "<repo>\\.venv\\Scripts\\python.exe",
+        "scripts/seed.py",
+        "--reset"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 2.834,
+      "note": null,
+      "passed": true
+    },
+    {
+      "name": "evaluation_baseline",
+      "command": [
+        "<repo>\\.venv\\Scripts\\python.exe",
+        "scripts/run_eval.py",
+        "--strategy",
+        "bm25",
+        "--output",
+        "artifacts/eval/baseline.json"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 2.942,
+      "note": null,
+      "passed": true
+    },
+    {
+      "name": "evaluation_optimized",
+      "command": [
+        "<repo>\\.venv\\Scripts\\python.exe",
+        "scripts/run_eval.py",
+        "--strategy",
+        "hybrid",
+        "--output",
+        "artifacts/eval/optimized.json",
+        "--compare",
+        "artifacts/eval/baseline.json",
+        "--report",
+        "artifacts/eval/comparison.md"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 2.813,
+      "note": null,
+      "passed": true
+    },
+    {
+      "name": "smoke_four_query_modes",
+      "command": [
+        "<repo>\\.venv\\Scripts\\python.exe",
+        "scripts/smoke_demo.py",
+        "--database",
+        "artifacts/runtime/verification.db",
+        "--upload-dir",
+        "artifacts/runtime/verification-uploads",
+        "--reset"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 3.684,
+      "note": null,
+      "passed": true
+    },
+    {
+      "name": "docker_compose_config",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "compose",
+        "config"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 0.458,
+      "note": null,
+      "passed": true
+    },
+    {
+      "name": "docker_daemon_probe",
+      "command": [
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+        "info",
+        "--format",
+        "{{.ServerVersion}}"
+      ],
+      "required": false,
+      "exit_code": 1,
+      "duration_seconds": 0.58,
+      "note": null,
+      "passed": false
+    },
+    {
+      "name": "repository_safety_audit",
+      "command": [
+        "internal",
+        "tracked-file safety and completeness audit"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "duration_seconds": 0.295,
+      "note": null,
+      "passed": true
+    }
+  ],
+  "quality": {
+    "backend_tests_passed": 141,
+    "frontend_tests_passed": 6,
+    "frontend_build": true,
+    "ruff_format": true,
+    "ruff_lint": true,
+    "mypy": true,
+    "frontend_lint": true,
+    "frontend_typecheck": true
+  },
+  "seed": {
+    "database_path": "C:\\Users\\Lenovo\\Documents\\企业系统\\data\\dataos.db",
+    "seeded_suppliers": 10,
+    "ingested_documents": 16,
+    "ingested_chunks": 47,
+    "ingested_types": [
+      "csv",
+      "docx",
+      "md",
+      "pdf",
+      "txt",
+      "xlsx"
+    ],
+    "ingestion_status": "COMPLETED"
+  },
+  "smoke_demo": {
+    "database_path": "C:\\Users\\Lenovo\\Documents\\企业系统\\artifacts\\runtime\\verification.db",
+    "seeded_suppliers": 10,
+    "ingested_documents": 16,
+    "ingested_chunks": 47,
+    "ingested_types": [
+      "csv",
+      "docx",
+      "md",
+      "pdf",
+      "txt",
+      "xlsx"
+    ],
+    "query_modes": [
+      "HYBRID",
+      "NO_ANSWER",
+      "STRUCTURED",
+      "UNSTRUCTURED"
+    ],
+    "query_results": [
+      {
+        "question": "哪个部门的合同总金额最高？",
+        "mode": "STRUCTURED",
+        "answer": "技术创新部的合同金额为74000000。",
+        "confidence": 0.95,
+        "citation_count": 0,
+        "trace_id": "a07283d996bb4d90bbeacf3383d15892"
+      },
+      {
+        "question": "星海数科第二版测试报告中的主要技术短板是什么？",
+        "mode": "UNSTRUCTURED",
+        "answer": "旧版数据库驱动兼容性不足，必须通过代理适配层接入，批量采集吞吐下降约 12%。",
+        "confidence": 0.8275000000000001,
+        "citation_count": 1,
+        "trace_id": "111d476f9d644a179c2dc82eb6911677"
+      },
+      {
+        "question": "合同金额最高的供应商在测试报告中有哪些交付风险？",
+        "mode": "HYBRID",
+        "answer": "结构化结果：云岚智算有限公司的合同金额为32000000。 文档证据：专有网络迁移工具在完全离线区域无法执行增量同步，交付依赖定制网关。",
+        "confidence": 0.88875,
+        "citation_count": 1,
+        "trace_id": "57e854cf0a8e46098bcbf0404f0080fd"
+      },
+      {
+        "question": "火星量子传送门专利编号是什么？",
+        "mode": "NO_ANSWER",
+        "answer": "现有数据和文档中没有足够证据回答该问题。",
+        "confidence": 0.0,
+        "citation_count": 0,
+        "trace_id": "ee8fd4ead15c4db882c66d8c8054d68f"
+      }
+    ]
+  },
+  "evaluation": {
+    "dataset_hash": "a5576da1d22c6d78d651f43d2b5de78fda1f6fd6568131a1bc157063c9b56c06",
+    "seed": 20260715,
+    "corpus_documents": 16,
+    "corpus_chunks": 47,
+    "baseline_generated_at": "2026-07-15T21:09:20.524794+00:00",
+    "optimized_generated_at": "2026-07-15T21:09:23.345495+00:00",
+    "baseline": {
+      "mrr": 0.8333333333333334,
+      "recall_at_k": 0.75,
+      "precision_at_1": 0.75,
+      "evidence_hit_rate": 1.0,
+      "false_recall_rate": 0.0,
+      "answer_keyword_recall": 0.85,
+      "answer_correctness": 0.8,
+      "citation_precision": 0.9666666666666666,
+      "citation_coverage": 0.9,
+      "refusal_accuracy": 1.0,
+      "sql_safety": 1.0,
+      "sql_execution_success": 1.0,
+      "router_accuracy": 1.0,
+      "mode_accuracy": 1.0,
+      "case_pass_rate": 0.8
+    },
+    "optimized": {
+      "mrr": 0.8333333333333334,
+      "recall_at_k": 0.8333333333333333,
+      "precision_at_1": 0.75,
+      "evidence_hit_rate": 1.0,
+      "false_recall_rate": 0.0,
+      "answer_keyword_recall": 0.9,
+      "answer_correctness": 0.9,
+      "citation_precision": 0.9666666666666666,
+      "citation_coverage": 0.9333333333333332,
+      "refusal_accuracy": 1.0,
+      "sql_safety": 1.0,
+      "sql_execution_success": 1.0,
+      "router_accuracy": 1.0,
+      "mode_accuracy": 1.0,
+      "case_pass_rate": 0.8
+    },
+    "recall_at_k_delta": 0.08333333333333326,
+    "false_recall_rate_delta": 0.0,
+    "adopted": true
+  },
+  "browser": {
+    "status": "passed",
+    "checks": [
+      "desktop and 390px layouts render meaningful content",
+      "HYBRID response shows safe SQL, structured row and one PDF citation",
+      "NO_ANSWER response refuses without citations",
+      "upload completes, normalizes supplier/version and preserves safe source filename",
+      "evaluation page shows measured metrics and failed cases",
+      "agent-browser errors output was empty"
+    ],
+    "local_screenshots": [
+      "query-page.png",
+      "hybrid-result.png",
+      "ingestion-result.png",
+      "evaluation-page.png",
+      "query-mobile.png"
+    ]
+  },
+  "limitations": [
+    "Docker CLI/Compose config passed, but `docker info` reported that the Docker Desktop Linux engine pipe was unavailable; image build was not attempted.",
+    "LibreOffice/soffice is unavailable, so DOCX visual rendering could not be repeated; DOCX parser, structure and accessibility checks remain executable.",
+    "External LLM, embedding API, PostgreSQL/pgvector and object storage adapters are optional and were not configured; the verified LOCAL path does not depend on them."
+  ]
+}

@@ -97,14 +97,18 @@ def test_upload_status_document_and_chunk_lineage(client: TestClient) -> None:
     ingestion_id = result["ingestion_id"]
     document_id = result["files"][0]["document_id"]
 
+    assert result["files"][0]["file_name"] == "stellar-risk.md"
+
     status = client.get(f"/api/v1/ingestions/{ingestion_id}")
     documents = client.get("/api/v1/documents", params={"supplier_id": "supplier-stellar"})
     chunks = client.get(f"/api/v1/documents/{document_id}/chunks")
 
     assert status.status_code == 200
     assert status.json()["status"] == "COMPLETED"
+    assert status.json()["files"][0]["file_name"] == "stellar-risk.md"
     assert status.json()["files"][0]["preview"].startswith("测试结论")
     assert [item["id"] for item in documents.json()["items"]] == [document_id]
+    assert documents.json()["items"][0]["file_name"] == "stellar-risk.md"
     assert chunks.json()["items"][0]["source_location"].startswith("section:")
     assert chunks.json()["items"][0]["supplier_id"] == "supplier-stellar"
 

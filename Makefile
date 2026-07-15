@@ -1,6 +1,6 @@
 PYTHON ?= .venv/Scripts/python.exe
 
-.PHONY: setup seed test eval run lint check
+.PHONY: setup seed test eval run lint check verify
 
 setup:
 	$(PYTHON) -m pip install -e "backend[dev]"
@@ -29,3 +29,6 @@ lint:
 
 check:
 	$(PYTHON) scripts/check.py
+
+verify:
+	$(PYTHON) scripts/verify.py

@@ -42,8 +42,11 @@ export function EvaluationPage({ client = dataOSClient }: EvaluationPageProps) {
     { label: "Recall@K", value: active.aggregate.recall_at_k, description: "相关证据召回覆盖" },
     { label: "MRR", value: active.aggregate.mrr, description: "首个相关证据排名" },
     { label: "Precision@1", value: active.aggregate.precision_at_1, description: "首条命中精度" },
+    { label: "答案正确率", value: active.aggregate.answer_correctness, description: "预声明事实完整命中" },
     { label: "引用正确率", value: active.aggregate.citation_precision, description: "引用 chunk 与黄金集一致" },
+    { label: "引用覆盖率", value: active.aggregate.citation_coverage, description: "黄金证据被引用覆盖" },
     { label: "拒答准确率", value: active.aggregate.refusal_accuracy, description: "无答案与错误前提" },
+    { label: "结构化执行", value: active.aggregate.sql_execution_success, description: "安全 SQL 成功返回结果" },
     { label: "误召回率", value: active.aggregate.false_recall_rate, description: "无答案问题误召回", inverse: true },
   ] : [];
   const visibleCases = active?.cases.filter((item) => !onlyFailures || !item.passed) ?? [];

@@ -17,9 +17,12 @@ const baseline = {
     evidence_hit_rate: 0.75,
     false_recall_rate: 0,
     answer_keyword_recall: 0.85,
+    answer_correctness: 0.8,
     citation_precision: 0.87,
+    citation_coverage: 0.78,
     refusal_accuracy: 1,
     sql_safety: 1,
+    sql_execution_success: 1,
     router_accuracy: 1,
     mode_accuracy: 1,
     case_pass_rate: 0.8,
@@ -47,9 +50,12 @@ const baseline = {
       },
       answer_metrics: {
         answer_keyword_recall: 0,
+        answer_correctness: 0,
         citation_precision: 0,
+        citation_coverage: 0,
         refusal_accuracy: 1,
         sql_safety: 1,
+        sql_execution_success: 1,
         router_accuracy: 1,
         mode_accuracy: 1,
       },
@@ -69,6 +75,8 @@ it("shows measured metrics and failed cases", async () => {
   expect(screen.getByText("supplier_comparison")).toBeInTheDocument();
   expect(screen.getByText(/两家供应商离线风险/)).toBeInTheDocument();
   expect(screen.getByText("47 chunks")).toBeInTheDocument();
+  expect(screen.getByText("引用覆盖率")).toBeInTheDocument();
+  expect(screen.getByText("结构化执行")).toBeInTheDocument();
 });
 
 it("can run the optimized evaluation from the UI", async () => {

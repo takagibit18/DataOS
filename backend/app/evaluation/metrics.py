@@ -18,9 +18,12 @@ class RetrievalMetrics(BaseModel):
 
 class AnswerMetrics(BaseModel):
     answer_keyword_recall: float
+    answer_correctness: float
     citation_precision: float
+    citation_coverage: float
     refusal_accuracy: float
     sql_safety: float
+    sql_execution_success: float
     router_accuracy: float
     mode_accuracy: float
 
@@ -77,6 +80,7 @@ def answer_metrics(
     expected_route: QueryMode,
     actual_mode: QueryMode,
     expected_mode: QueryMode,
+    structured_result_present: bool,
 ) -> AnswerMetrics:
     keyword_hits = sum(keyword in answer for keyword in expected_keywords)
     keyword_recall = keyword_hits / len(expected_keywords) if expected_keywords else 1.0
@@ -86,13 +90,25 @@ def answer_metrics(
         )
     else:
         citation_precision = float(not relevant_chunk_ids)
+    if relevant_chunk_ids:
+        citation_coverage = len(set(citation_ids).intersection(relevant_chunk_ids)) / len(
+            relevant_chunk_ids
+        )
+    else:
+        citation_coverage = float(not citation_ids)
 
     sql_safety = float(_is_safe_sql(generated_sql)) if expects_sql else float(generated_sql is None)
+    sql_execution_success = (
+        float(sql_safety == 1 and structured_result_present) if expects_sql else 1.0
+    )
     return AnswerMetrics(
         answer_keyword_recall=keyword_recall,
+        answer_correctness=float(keyword_recall == 1),
         citation_precision=citation_precision,
+        citation_coverage=citation_coverage,
         refusal_accuracy=float(expected_refusal == actual_refusal),
         sql_safety=sql_safety,
+        sql_execution_success=sql_execution_success,
         router_accuracy=float(actual_route is expected_route),
         mode_accuracy=float(actual_mode is expected_mode),
     )

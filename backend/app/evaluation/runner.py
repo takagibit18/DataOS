@@ -74,9 +74,12 @@ class AggregateMetrics(BaseModel):
     evidence_hit_rate: float
     false_recall_rate: float
     answer_keyword_recall: float
+    answer_correctness: float
     citation_precision: float
+    citation_coverage: float
     refusal_accuracy: float
     sql_safety: float
+    sql_execution_success: float
     router_accuracy: float
     mode_accuracy: float
     case_pass_rate: float
@@ -304,6 +307,7 @@ class EvaluationRunner:
             expected_route=case.expected_route,
             actual_mode=response.query_mode,
             expected_mode=case.expected_mode,
+            structured_result_present=response.structured_result is not None,
         )
         passed = all(
             (
@@ -311,8 +315,11 @@ class EvaluationRunner:
                 answer.mode_accuracy == 1,
                 answer.refusal_accuracy == 1,
                 answer.sql_safety == 1,
+                answer.sql_execution_success == 1,
                 answer.answer_keyword_recall == 1,
+                answer.answer_correctness == 1,
                 answer.citation_precision == 1,
+                answer.citation_coverage == 1,
                 retrieval.false_recall == 0,
             )
         )
@@ -349,11 +356,20 @@ class EvaluationRunner:
             answer_keyword_recall=_mean(
                 [result.answer_metrics.answer_keyword_recall for result in results]
             ),
+            answer_correctness=_mean(
+                [result.answer_metrics.answer_correctness for result in results]
+            ),
             citation_precision=_mean(
                 [result.answer_metrics.citation_precision for result in results]
             ),
+            citation_coverage=_mean(
+                [result.answer_metrics.citation_coverage for result in results]
+            ),
             refusal_accuracy=_mean([result.answer_metrics.refusal_accuracy for result in results]),
             sql_safety=_mean([result.answer_metrics.sql_safety for result in results]),
+            sql_execution_success=_mean(
+                [result.answer_metrics.sql_execution_success for result in results]
+            ),
             router_accuracy=_mean([result.answer_metrics.router_accuracy for result in results]),
             mode_accuracy=_mean([result.answer_metrics.mode_accuracy for result in results]),
             case_pass_rate=_mean([float(result.passed) for result in results]),

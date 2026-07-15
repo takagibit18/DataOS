@@ -2,7 +2,7 @@
 
 DataOS 是一个可完全离线运行的企业级演示系统：它将结构化采购数据与 PDF、DOCX、XLSX、CSV、TXT/Markdown 材料统一接入，经过安全校验、语义归一化和可追溯索引后，用同一接口完成结构化问数、文档证据问答、混合问数与可靠拒答。
 
-仓库中的公司、人员、合同、文档和指标均为确定性生成的虚构合成数据，不对应任何真实机构或内部系统。默认 `LOCAL` 模式不需要 API Key、网络模型、PostgreSQL 或付费服务。
+仓库中的公司、人员、合同、文档和指标均为确定性生成的虚构合成数据，不对应任何真实机构或内部系统，不代表任何机构的官方系统，也未使用内部或保密数据。默认 `LOCAL` 模式不需要 API Key、网络模型、PostgreSQL 或付费服务。
 
 ## 能力概览
 
@@ -74,8 +74,17 @@ Web 位于 `http://127.0.0.1:8080`，API 同时暴露于 `http://127.0.0.1:8000`
 | Precision@1 | 0.7500 | 0.7500 | +0.0000 |
 | 无答案误召回率 | 0.0000 | 0.0000 | +0.0000 |
 | 答案关键词召回 | 0.8500 | 0.9000 | +0.0500 |
+| 答案正确率 | 0.8000 | 0.9000 | +0.1000 |
+| 引用覆盖率 | 0.9000 | 0.9333 | +0.0333 |
+| 结构化执行成功率 | 1.0000 | 1.0000 | +0.0000 |
 
-因此采用 BM25 + 哈希向量 + RRF + 确定性重排。这个结论只适用于仓库内固定语料与黄金集；逐题失败样例仍完整保留，不外推为生产效果。来源：[baseline.json](artifacts/eval/baseline.json)、[optimized.json](artifacts/eval/optimized.json)、[comparison.md](artifacts/eval/comparison.md)。
+因此采用 BM25 + 哈希向量 + RRF + 确定性重排。这个结论只适用于仓库内固定语料与黄金集；逐题失败样例仍完整保留，不外推为生产效果。每份 JSON 的 `generated_at` 字段保存实际运行的 UTC 时间。来源：[baseline.json](artifacts/eval/baseline.json)、[optimized.json](artifacts/eval/optimized.json)、[comparison.md](artifacts/eval/comparison.md)。
+
+## 最终质量证据
+
+最后一次完整验收通过 141 个后端测试和 6 个前端测试；Ruff 格式/Lint、Mypy、ESLint、TypeScript、Vite 生产构建、全新数据库种子、四模式冒烟、Compose 配置和全仓安全扫描均通过。真实浏览器验证覆盖桌面/390px、混合答案、拒答、文件上传与评估页。Docker Desktop Linux engine 未运行，因此按有界探测规则只完成 Compose 配置校验，没有声称镜像构建成功。
+
+机器可读摘要与逐命令退出码/耗时见 [summary.json](artifacts/verification/summary.json) 和 [commands.md](artifacts/verification/commands.md)。
 
 ## 常用命令
 
@@ -91,6 +100,10 @@ make check
 
 # 不依赖 make 的同等质量门禁
 .venv\Scripts\python.exe scripts/check.py
+
+# 包含种子、冒烟、Docker 探测、安全审计和证据产物的最终验收
+make verify
+.venv\Scripts\python.exe scripts/verify.py
 ```
 
 ## 文档索引
