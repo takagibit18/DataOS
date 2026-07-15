@@ -1,0 +1,242 @@
+[
+  {
+    "file_name": "stellar-atlas-test-report-v1.pdf",
+    "metadata": {
+      "supplier_name": "星海数科",
+      "product_name": "星图平台",
+      "document_type": "TEST_REPORT",
+      "document_version": "1.0",
+      "data_time": "2026-06-20T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "stellar-atlas-test-report-v2.pdf",
+    "metadata": {
+      "supplier_name": "星海数科",
+      "product_name": "Atlas Governance",
+      "document_type": "TEST_REPORT",
+      "document_version": "2.0",
+      "data_time": "2026-06-20T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "cloudridge-nimbus-test-report-v1.pdf",
+    "metadata": {
+      "supplier_name": "云岚智算",
+      "product_name": "Nimbus Compute",
+      "document_type": "TEST_REPORT",
+      "document_version": "1.0",
+      "data_time": "2026-06-20T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "horizon-compass-test-report-v1.pdf",
+    "metadata": {
+      "supplier_name": "远衡软件",
+      "product_name": "Compass Metadata",
+      "document_type": "TEST_REPORT",
+      "document_version": "1.0",
+      "data_time": "2026-06-20T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "stellar-atlas-technical-plan-v1.docx",
+    "metadata": {
+      "supplier_name": "星海数科",
+      "product_name": "星图平台",
+      "document_type": "TECHNICAL_PLAN",
+      "document_version": "1.0",
+      "data_time": "2026-06-10T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "cloudridge-nimbus-technical-plan-v1.docx",
+    "metadata": {
+      "supplier_name": "云岚智算",
+      "product_name": "云霄计算",
+      "document_type": "TECHNICAL_PLAN",
+      "document_version": "1.0",
+      "data_time": "2026-06-10T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "bluevault-shield-security-plan-v1.docx",
+    "metadata": {
+      "supplier_name": "蓝穹安全",
+      "product_name": "穹盾安全",
+      "document_type": "TECHNICAL_PLAN",
+      "document_version": "1.0",
+      "data_time": "2026-06-10T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "meridian-integration-brief.md",
+    "metadata": {
+      "supplier_name": "经纬联创",
+      "product_name": "明鉴审计",
+      "document_type": "PRODUCT_BRIEF",
+      "document_version": "1.0",
+      "data_time": "2026-05-30T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "cypress-governance-brief.md",
+    "metadata": {
+      "supplier_name": "柏舟信息",
+      "product_name": "罗盘元数据",
+      "document_type": "PRODUCT_BRIEF",
+      "document_version": "1.0",
+      "data_time": "2026-05-30T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "wavefront-cloud-brief.md",
+    "metadata": {
+      "supplier_name": "凌波云服",
+      "product_name": "潮汐云",
+      "document_type": "PRODUCT_BRIEF",
+      "document_version": "1.0",
+      "data_time": "2026-05-30T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "bedrock-database-brief.md",
+    "metadata": {
+      "supplier_name": "磐石数据库",
+      "product_name": "基石数据库",
+      "document_type": "PRODUCT_BRIEF",
+      "document_version": "1.0",
+      "data_time": "2026-05-30T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "dawnlight-integration-brief.md",
+    "metadata": {
+      "supplier_name": "启明集成",
+      "product_name": "明鉴审计",
+      "document_type": "PRODUCT_BRIEF",
+      "document_version": "1.0",
+      "data_time": "2026-05-30T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "evergreen-advisory-notes.txt",
+    "metadata": {
+      "supplier_name": "常青咨询",
+      "product_name": null,
+      "document_type": "REFERENCE_NOTE",
+      "document_version": "1.0",
+      "data_time": "2026-05-01T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "industry-compatibility-notes.txt",
+    "metadata": {
+      "supplier_name": null,
+      "product_name": null,
+      "document_type": "REFERENCE_NOTE",
+      "document_version": "1.0",
+      "data_time": "2026-05-01T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "evaluation-supplement.xlsx",
+    "metadata": {
+      "supplier_name": null,
+      "product_name": null,
+      "document_type": "EVALUATION_DATA",
+      "document_version": "2026.2",
+      "data_time": "2026-05-20T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  },
+  {
+    "file_name": "contract-source-conflicts.csv",
+    "metadata": {
+      "supplier_name": null,
+      "product_name": null,
+      "document_type": "SOURCE_CONFLICT",
+      "document_version": "2026.06",
+      "data_time": "2026-06-30T00:00:00",
+      "access_tags": [
+        "procurement",
+        "public-demo"
+      ],
+      "business_domain": "supplier-governance"
+    }
+  }
+]

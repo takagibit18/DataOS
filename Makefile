@@ -23,6 +23,6 @@ run:
 lint:
 	$(PYTHON) -m ruff format --check backend scripts
 	$(PYTHON) -m ruff check backend scripts
-	$(PYTHON) -m mypy backend/app scripts
+	$(PYTHON) -m mypy --config-file backend/pyproject.toml backend/app scripts
 
 check: lint test eval

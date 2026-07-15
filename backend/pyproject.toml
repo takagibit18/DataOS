@@ -57,5 +57,5 @@ warn_unused_ignores = true
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["pypdf.*", "reportlab.*"]
+module = ["openpyxl.*", "pypdf.*", "reportlab.*"]
 ignore_missing_imports = true

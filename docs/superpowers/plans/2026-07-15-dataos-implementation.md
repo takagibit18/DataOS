@@ -176,7 +176,7 @@ Expected: aliases, product names, metrics, enums, money, percentages, dates and 
 - Consumes: `ExtractedDocument`, repositories, `Normalizer`.
 - Produces: `Parser.parse(path, metadata) -> ExtractedDocument`, `ParserRegistry`, `IngestionService.ingest_files(files) -> BatchIngestionResult`, `sanitize_filename`, `validate_upload`.
 
-- [ ] **Step 1: Generate test fixtures and write failing parser/security tests**
+- [x] **Step 1: Generate test fixtures and write failing parser/security tests**
 
 ```python
 @pytest.mark.parametrize("suffix", [".pdf", ".docx", ".xlsx", ".csv", ".md"])
@@ -189,17 +189,17 @@ def test_filename_blocks_traversal():
     assert sanitize_filename("../../secret.pdf") == "secret.pdf"
 ```
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Run: `python -m pytest backend/tests/test_parsers.py backend/tests/test_file_security.py -q`
 
 Expected: parser and security imports fail.
 
-- [ ] **Step 3: Implement parsers, fallback quality and batch isolation**
+- [x] **Step 3: Implement parsers, fallback quality and batch isolation**
 
 PDF retains page text and marks `DEGRADED` when table structure cannot be recovered; DOCX retains headings/tables; XLSX records worksheet and rows; CSV detects UTF-8/UTF-8-SIG; TXT/Markdown keeps headings. Hash raw bytes with SHA-256, combine hash/source/version for idempotency, isolate each file error, and expose preview/status/error details.
 
-- [ ] **Step 4: Verify GREEN, then add failing idempotency and partial-batch tests**
+- [x] **Step 4: Verify GREEN, then add failing idempotency and partial-batch tests**
 
 Run: `python -m pytest backend/tests/test_parsers.py backend/tests/test_file_security.py -q`
 
