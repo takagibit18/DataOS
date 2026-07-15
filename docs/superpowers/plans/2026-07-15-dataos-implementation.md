@@ -52,7 +52,7 @@
 **Interfaces:**
 - Produces: `Settings`, `get_settings()`, `Database`, `QueryMode`, `ParseQuality`, `ExtractedDocument`, `ExtractedChunk`, `SemanticQueryPlan`, `QueryResponse`.
 
-- [ ] **Step 1: Write the failing contract test**
+- [x] **Step 1: Write the failing contract test**
 
 ```python
 def test_query_response_exposes_traceable_fields():
@@ -62,17 +62,17 @@ def test_query_response_exposes_traceable_fields():
     assert response.latency.total_ms == 0
 ```
 
-- [ ] **Step 2: Verify RED**
+- [x] **Step 2: Verify RED**
 
 Run: `python -m pytest backend/tests/test_contracts.py -q`
 
 Expected: collection fails because `backend.app.domain.contracts` does not exist.
 
-- [ ] **Step 3: Implement typed settings, SQLite lifecycle, enums and contracts**
+- [x] **Step 3: Implement typed settings, SQLite lifecycle, enums and contracts**
 
 Implement immutable Pydantic request/response models with safe empty-list factories, generated trace IDs, bounded confidence, and stage latency fields. Configure `DATAOS_MODE=LOCAL`, a repository-relative SQLite URL, 20 MiB upload limit, result limit 100, retrieval K 5 and fixed seed 20260715.
 
-- [ ] **Step 4: Verify GREEN and static import health**
+- [x] **Step 4: Verify GREEN and static import health**
 
 Run: `python -m pytest backend/tests/test_contracts.py -q`
 
