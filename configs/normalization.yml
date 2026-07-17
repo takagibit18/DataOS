@@ -1,0 +1,95 @@
+version: "1.0"
+
+entities:
+  supplier:
+    supplier-stellar:
+      canonical_name: 星海数据科技有限公司
+      aliases: [星海数据科技有限公司, 星海数科, Stellar Data]
+    supplier-cloudridge:
+      canonical_name: 云岚智算有限公司
+      aliases: [云岚智算有限公司, 云岚智算, Cloudridge Compute]
+    supplier-horizon:
+      canonical_name: 远衡软件股份有限公司
+      aliases: [远衡软件股份有限公司, 远衡软件, Horizon Balance]
+    supplier-meridian:
+      canonical_name: 经纬联创科技有限公司
+      aliases: [经纬联创科技有限公司, 经纬联创, Meridian Nexus]
+    supplier-cypress:
+      canonical_name: 柏舟信息技术有限公司
+      aliases: [柏舟信息技术有限公司, 柏舟信息, Cypress Ark]
+    supplier-bluevault:
+      canonical_name: 蓝穹安全科技有限公司
+      aliases: [蓝穹安全科技有限公司, 蓝穹安全, Bluevault Security]
+    supplier-wavefront:
+      canonical_name: 凌波云服务有限公司
+      aliases: [凌波云服务有限公司, 凌波云服, Wavefront Services]
+    supplier-dawnlight:
+      canonical_name: 启明集成科技有限公司
+      aliases: [启明集成科技有限公司, 启明集成, Dawnlight Integration]
+    supplier-bedrock:
+      canonical_name: 磐石数据库技术有限公司
+      aliases: [磐石数据库技术有限公司, 磐石数据库, Bedrock Database]
+    supplier-evergreen:
+      canonical_name: 常青咨询服务有限公司
+      aliases: [常青咨询服务有限公司, 常青咨询, Evergreen Advisory]
+  product:
+    product-atlas:
+      canonical_name: 星图数据治理平台
+      aliases: [星图数据治理平台, 星图平台, Atlas Governance]
+    product-compass:
+      canonical_name: 罗盘元数据中心
+      aliases: [罗盘元数据中心, 罗盘元数据, Compass Metadata]
+    product-nimbus:
+      canonical_name: 云霄弹性计算服务
+      aliases: [云霄弹性计算服务, 云霄计算, Nimbus Compute]
+    product-tide:
+      canonical_name: 潮汐托管云
+      aliases: [潮汐托管云, 潮汐云, Tide Managed Cloud]
+    product-keystone:
+      canonical_name: 基石分布式数据库
+      aliases: [基石分布式数据库, 基石数据库, Keystone DB]
+    product-stream:
+      canonical_name: 流光实时数据库
+      aliases: [流光实时数据库, 流光数据库, Streamlight DB]
+    product-shield:
+      canonical_name: 穹盾数据安全平台
+      aliases: [穹盾数据安全平台, 穹盾安全, Skyshield Security]
+    product-audit:
+      canonical_name: 明鉴安全审计服务
+      aliases: [明鉴安全审计服务, 明鉴审计, Clearview Audit]
+
+metrics:
+  technical_score: [technical_score, 技术得分, 技术评分, 技术能力分]
+  overall_score: [overall_score, 综合得分, 综合评分, 总评分]
+  delivery_score: [delivery_score, 交付得分, 交付评分, 履约评分]
+  contract_amount: [contract_amount, 合同金额, 合同总额, 签约金额]
+  payment_amount: [payment_amount, 已付款金额, 付款金额, 实付金额]
+  supplier_count: [supplier_count, 供应商数量, 供应商数]
+
+enums:
+  quality:
+    EXCELLENT: [优秀, 优, A, EXCELLENT]
+    GOOD: [良好, 良, B, GOOD]
+    ACCEPTABLE: [合格, 中, C, ACCEPTABLE]
+  completion:
+    COMPLETED: [已完成, 完成, 通过, COMPLETED]
+    IN_PROGRESS: [进行中, 执行中, IN_PROGRESS]
+    FAILED: [失败, 未通过, FAILED]
+
+units:
+  money:
+    currency: CNY
+    markers: [¥, ￥, CNY, RMB, 人民币]
+    multipliers:
+      亿元: 100000000
+      万元: 10000
+      亿: 100000000
+      万: 10000
+      元: 1
+  percentage:
+    divide_if_greater_than_one: true
+
+date_formats:
+  - "%Y-%m-%d"
+  - "%Y/%m/%d"
+  - "%Y年%m月%d日"

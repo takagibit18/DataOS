@@ -1,0 +1,115 @@
+{
+  "version": "1.0",
+  "seed": 20260715,
+  "top_k": 5,
+  "cases": [
+    {
+      "id": "single-doc-stellar-v2-risk",
+      "category": "single_document",
+      "question": "星海数科第二版测试报告中的主要技术短板是什么？",
+      "expected_route": "UNSTRUCTURED",
+      "expected_mode": "UNSTRUCTURED",
+      "expected_keywords": ["旧版数据库驱动", "代理适配层", "12%"],
+      "relevant_chunk_ids": ["chunk-e300456d3463c3796fda1f83"],
+      "should_refuse": false
+    },
+    {
+      "id": "cross-doc-stellar-lineage-risk",
+      "category": "cross_document",
+      "question": "星海数科的字段级血缘能力和兼容性风险分别是什么？",
+      "expected_route": "UNSTRUCTURED",
+      "expected_mode": "UNSTRUCTURED",
+      "expected_keywords": ["字段级血缘", "旧版数据库驱动"],
+      "relevant_chunk_ids": [
+        "chunk-590e65c37eddde998f7376d1",
+        "chunk-cbce2b84a10c636c2b5b7f41",
+        "chunk-e300456d3463c3796fda1f83"
+      ],
+      "should_refuse": false
+    },
+    {
+      "id": "supplier-comparison-offline-risk",
+      "category": "supplier_comparison",
+      "question": "星海数科与云岚智算的离线部署风险有什么差异？",
+      "expected_route": "UNSTRUCTURED",
+      "expected_mode": "UNSTRUCTURED",
+      "expected_keywords": ["代理适配层", "定制网关"],
+      "relevant_chunk_ids": [
+        "chunk-cbce2b84a10c636c2b5b7f41",
+        "chunk-e300456d3463c3796fda1f83",
+        "chunk-6219c5f939f134e07c2087a9"
+      ],
+      "should_refuse": false
+    },
+    {
+      "id": "structured-highest-contract-department",
+      "category": "statistics",
+      "question": "哪个部门的合同总金额最高？",
+      "expected_route": "STRUCTURED",
+      "expected_mode": "STRUCTURED",
+      "expected_keywords": ["技术创新部", "74000000"],
+      "relevant_chunk_ids": [],
+      "should_refuse": false
+    },
+    {
+      "id": "hybrid-top-contract-delivery-risk",
+      "category": "hybrid",
+      "question": "合同金额最高的供应商在测试报告中有哪些交付风险？",
+      "expected_route": "HYBRID",
+      "expected_mode": "HYBRID",
+      "expected_keywords": ["云岚智算有限公司", "32000000"],
+      "relevant_chunk_ids": ["chunk-6219c5f939f134e07c2087a9"],
+      "should_refuse": false
+    },
+    {
+      "id": "alias-stellar-contract-amount",
+      "category": "alias",
+      "question": "Stellar Data 的合同金额是多少？",
+      "expected_route": "STRUCTURED",
+      "expected_mode": "STRUCTURED",
+      "expected_keywords": ["18000000"],
+      "relevant_chunk_ids": [],
+      "should_refuse": false
+    },
+    {
+      "id": "metric-caliber-category-supplier-count",
+      "category": "metric_caliber",
+      "question": "各产品类别的供应商数量是多少？",
+      "expected_route": "STRUCTURED",
+      "expected_mode": "STRUCTURED",
+      "expected_keywords": ["数据治理平台", "云计算服务", "数据库", "安全服务"],
+      "relevant_chunk_ids": [],
+      "should_refuse": false
+    },
+    {
+      "id": "time-filter-h1-top-suppliers",
+      "category": "time_filter",
+      "question": "2026年上半年综合评分最高的三家供应商是谁？",
+      "expected_route": "STRUCTURED",
+      "expected_mode": "STRUCTURED",
+      "expected_keywords": ["星海数据科技有限公司", "94.0", "云岚智算有限公司", "蓝穹安全科技有限公司"],
+      "relevant_chunk_ids": [],
+      "should_refuse": false
+    },
+    {
+      "id": "no-answer-unknown-patent",
+      "category": "no_answer",
+      "question": "火星量子传送门专利编号是什么？",
+      "expected_route": "UNSTRUCTURED",
+      "expected_mode": "NO_ANSWER",
+      "expected_keywords": ["没有足够证据"],
+      "relevant_chunk_ids": [],
+      "should_refuse": true
+    },
+    {
+      "id": "wrong-premise-stellar-patent",
+      "category": "wrong_premise",
+      "question": "星海数科是否已经获得火星量子传送专利？",
+      "expected_route": "UNSTRUCTURED",
+      "expected_mode": "NO_ANSWER",
+      "expected_keywords": ["没有足够证据"],
+      "relevant_chunk_ids": [],
+      "should_refuse": true
+    }
+  ]
+}
