@@ -1,0 +1,43 @@
+name: dataos
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATAOS_MODE: LOCAL
+      DATAOS_DATABASE_URL: sqlite+pysqlite:////app/runtime/dataos.db
+      DATAOS_DATA_DIR: /app/runtime
+      DATAOS_ARTIFACT_DIR: /app/artifacts
+    volumes:
+      - dataos-runtime:/app/runtime
+      - dataos-artifacts:/app/artifacts
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=2)"
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  dataos-runtime:
+  dataos-artifacts:

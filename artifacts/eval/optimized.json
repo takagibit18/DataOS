@@ -1,0 +1,415 @@
+{
+  "dataset_hash": "a5576da1d22c6d78d651f43d2b5de78fda1f6fd6568131a1bc157063c9b56c06",
+  "seed": 20260715,
+  "strategy": "hybrid",
+  "configuration": {
+    "top_k": 5,
+    "min_score": 0.05,
+    "corpus_documents": 16,
+    "corpus_chunks": 47,
+    "corpus_hash": "13d2adb303121c0a95f2c7234ea753de5e072d00a067f5cee1c315ff9026817d",
+    "retrieval_components": [
+      "bm25",
+      "hash-vector",
+      "rrf",
+      "deterministic-reranker"
+    ],
+    "semantic_catalog_version": "1.0",
+    "normalization_catalog_version": "1.0"
+  },
+  "aggregate": {
+    "mrr": 0.8333333333333334,
+    "recall_at_k": 0.8333333333333333,
+    "precision_at_1": 0.75,
+    "evidence_hit_rate": 1.0,
+    "false_recall_rate": 0.0,
+    "answer_keyword_recall": 0.9,
+    "answer_correctness": 0.9,
+    "citation_precision": 0.9666666666666666,
+    "citation_coverage": 0.9333333333333332,
+    "refusal_accuracy": 1.0,
+    "sql_safety": 1.0,
+    "sql_execution_success": 1.0,
+    "router_accuracy": 1.0,
+    "mode_accuracy": 1.0,
+    "case_pass_rate": 0.8
+  },
+  "cases": [
+    {
+      "id": "single-doc-stellar-v2-risk",
+      "category": "single_document",
+      "question": "星海数科第二版测试报告中的主要技术短板是什么？",
+      "expected_route": "UNSTRUCTURED",
+      "actual_route": "UNSTRUCTURED",
+      "expected_mode": "UNSTRUCTURED",
+      "actual_mode": "UNSTRUCTURED",
+      "answer": "旧版数据库驱动兼容性不足，必须通过代理适配层接入，批量采集吞吐下降约 12%。",
+      "retrieved_chunk_ids": [
+        "chunk-e300456d3463c3796fda1f83",
+        "chunk-289b08590872f31fc7a3e718",
+        "chunk-daf2bf9602c234976facdff2",
+        "chunk-e7b4f67d28dd31ff41219f78",
+        "chunk-d558b89a799e6aec7190ca1d"
+      ],
+      "relevant_chunk_ids": [
+        "chunk-e300456d3463c3796fda1f83"
+      ],
+      "citation_chunk_ids": [
+        "chunk-e300456d3463c3796fda1f83"
+      ],
+      "generated_sql": null,
+      "retrieval": {
+        "mrr": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_1": 1.0,
+        "evidence_hit": 1.0,
+        "false_recall": 0.0
+      },
+      "answer_metrics": {
+        "answer_keyword_recall": 1.0,
+        "answer_correctness": 1.0,
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0,
+        "refusal_accuracy": 1.0,
+        "sql_safety": 1.0,
+        "sql_execution_success": 1.0,
+        "router_accuracy": 1.0,
+        "mode_accuracy": 1.0
+      },
+      "passed": true
+    },
+    {
+      "id": "cross-doc-stellar-lineage-risk",
+      "category": "cross_document",
+      "question": "星海数科的字段级血缘能力和兼容性风险分别是什么？",
+      "expected_route": "UNSTRUCTURED",
+      "actual_route": "UNSTRUCTURED",
+      "expected_mode": "UNSTRUCTURED",
+      "actual_mode": "UNSTRUCTURED",
+      "answer": "旧版数据库驱动兼容性不足，必须通过代理适配层接入，批量采集吞吐下降约 12%。 字段级血缘 | 支持跨源影响分析 元数据治理与血缘能力说明",
+      "retrieved_chunk_ids": [
+        "chunk-e300456d3463c3796fda1f83",
+        "chunk-daf2bf9602c234976facdff2",
+        "chunk-289b08590872f31fc7a3e718",
+        "chunk-ec0c08f78f81c6f5f57ce0ed",
+        "chunk-cbce2b84a10c636c2b5b7f41"
+      ],
+      "relevant_chunk_ids": [
+        "chunk-590e65c37eddde998f7376d1",
+        "chunk-cbce2b84a10c636c2b5b7f41",
+        "chunk-e300456d3463c3796fda1f83"
+      ],
+      "citation_chunk_ids": [
+        "chunk-e300456d3463c3796fda1f83",
+        "chunk-cbce2b84a10c636c2b5b7f41",
+        "chunk-ec0c08f78f81c6f5f57ce0ed"
+      ],
+      "generated_sql": null,
+      "retrieval": {
+        "mrr": 1.0,
+        "recall_at_k": 0.6666666666666666,
+        "precision_at_1": 1.0,
+        "evidence_hit": 1.0,
+        "false_recall": 0.0
+      },
+      "answer_metrics": {
+        "answer_keyword_recall": 1.0,
+        "answer_correctness": 1.0,
+        "citation_precision": 0.6666666666666666,
+        "citation_coverage": 0.6666666666666666,
+        "refusal_accuracy": 1.0,
+        "sql_safety": 1.0,
+        "sql_execution_success": 1.0,
+        "router_accuracy": 1.0,
+        "mode_accuracy": 1.0
+      },
+      "passed": false
+    },
+    {
+      "id": "supplier-comparison-offline-risk",
+      "category": "supplier_comparison",
+      "question": "星海数科与云岚智算的离线部署风险有什么差异？",
+      "expected_route": "UNSTRUCTURED",
+      "actual_route": "UNSTRUCTURED",
+      "expected_mode": "UNSTRUCTURED",
+      "actual_mode": "UNSTRUCTURED",
+      "answer": "离线部署 | 支持隔离网络 复测 Linux、国产数据库和离线网络部署链路，共执行 24 项用例。",
+      "retrieved_chunk_ids": [
+        "chunk-289b08590872f31fc7a3e718",
+        "chunk-653ce931731550ef88f9f9dd",
+        "chunk-e300456d3463c3796fda1f83",
+        "chunk-cbce2b84a10c636c2b5b7f41",
+        "chunk-005ffe2678052776fce0b75b"
+      ],
+      "relevant_chunk_ids": [
+        "chunk-cbce2b84a10c636c2b5b7f41",
+        "chunk-e300456d3463c3796fda1f83",
+        "chunk-6219c5f939f134e07c2087a9"
+      ],
+      "citation_chunk_ids": [
+        "chunk-cbce2b84a10c636c2b5b7f41",
+        "chunk-e300456d3463c3796fda1f83"
+      ],
+      "generated_sql": null,
+      "retrieval": {
+        "mrr": 0.3333333333333333,
+        "recall_at_k": 0.6666666666666666,
+        "precision_at_1": 0.0,
+        "evidence_hit": 1.0,
+        "false_recall": 0.0
+      },
+      "answer_metrics": {
+        "answer_keyword_recall": 0.0,
+        "answer_correctness": 0.0,
+        "citation_precision": 1.0,
+        "citation_coverage": 0.6666666666666666,
+        "refusal_accuracy": 1.0,
+        "sql_safety": 1.0,
+        "sql_execution_success": 1.0,
+        "router_accuracy": 1.0,
+        "mode_accuracy": 1.0
+      },
+      "passed": false
+    },
+    {
+      "id": "structured-highest-contract-department",
+      "category": "statistics",
+      "question": "哪个部门的合同总金额最高？",
+      "expected_route": "STRUCTURED",
+      "actual_route": "STRUCTURED",
+      "expected_mode": "STRUCTURED",
+      "actual_mode": "STRUCTURED",
+      "answer": "技术创新部的合同金额为74000000。",
+      "retrieved_chunk_ids": [],
+      "relevant_chunk_ids": [],
+      "citation_chunk_ids": [],
+      "generated_sql": "SELECT d.id AS department_id, d.name AS department, SUM(c.amount) AS contract_amount FROM contracts c JOIN departments d ON c.department_id = d.id GROUP BY d.id, d.name ORDER BY contract_amount DESC LIMIT :limit",
+      "retrieval": {
+        "mrr": 0.0,
+        "recall_at_k": 1.0,
+        "precision_at_1": 1.0,
+        "evidence_hit": 1.0,
+        "false_recall": 0.0
+      },
+      "answer_metrics": {
+        "answer_keyword_recall": 1.0,
+        "answer_correctness": 1.0,
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0,
+        "refusal_accuracy": 1.0,
+        "sql_safety": 1.0,
+        "sql_execution_success": 1.0,
+        "router_accuracy": 1.0,
+        "mode_accuracy": 1.0
+      },
+      "passed": true
+    },
+    {
+      "id": "hybrid-top-contract-delivery-risk",
+      "category": "hybrid",
+      "question": "合同金额最高的供应商在测试报告中有哪些交付风险？",
+      "expected_route": "HYBRID",
+      "actual_route": "HYBRID",
+      "expected_mode": "HYBRID",
+      "actual_mode": "HYBRID",
+      "answer": "结构化结果：云岚智算有限公司的合同金额为32000000。 文档证据：专有网络迁移工具在完全离线区域无法执行增量同步，交付依赖定制网关。",
+      "retrieved_chunk_ids": [
+        "chunk-6219c5f939f134e07c2087a9",
+        "chunk-653ce931731550ef88f9f9dd",
+        "chunk-57f131596ce5b89aadec5651"
+      ],
+      "relevant_chunk_ids": [
+        "chunk-6219c5f939f134e07c2087a9"
+      ],
+      "citation_chunk_ids": [
+        "chunk-6219c5f939f134e07c2087a9"
+      ],
+      "generated_sql": "SELECT s.id AS supplier_id, s.canonical_name AS supplier, SUM(c.amount) AS contract_amount FROM contracts c JOIN suppliers s ON c.supplier_id = s.id GROUP BY s.id, s.canonical_name ORDER BY contract_amount DESC LIMIT :limit",
+      "retrieval": {
+        "mrr": 1.0,
+        "recall_at_k": 1.0,
+        "precision_at_1": 1.0,
+        "evidence_hit": 1.0,
+        "false_recall": 0.0
+      },
+      "answer_metrics": {
+        "answer_keyword_recall": 1.0,
+        "answer_correctness": 1.0,
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0,
+        "refusal_accuracy": 1.0,
+        "sql_safety": 1.0,
+        "sql_execution_success": 1.0,
+        "router_accuracy": 1.0,
+        "mode_accuracy": 1.0
+      },
+      "passed": true
+    },
+    {
+      "id": "alias-stellar-contract-amount",
+      "category": "alias",
+      "question": "Stellar Data 的合同金额是多少？",
+      "expected_route": "STRUCTURED",
+      "actual_route": "STRUCTURED",
+      "expected_mode": "STRUCTURED",
+      "actual_mode": "STRUCTURED",
+      "answer": "筛选范围的合同金额为18000000。",
+      "retrieved_chunk_ids": [],
+      "relevant_chunk_ids": [],
+      "citation_chunk_ids": [],
+      "generated_sql": "SELECT SUM(c.amount) AS contract_amount FROM contracts c WHERE c.supplier_id = :supplier_id LIMIT :limit",
+      "retrieval": {
+        "mrr": 0.0,
+        "recall_at_k": 1.0,
+        "precision_at_1": 1.0,
+        "evidence_hit": 1.0,
+        "false_recall": 0.0
+      },
+      "answer_metrics": {
+        "answer_keyword_recall": 1.0,
+        "answer_correctness": 1.0,
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0,
+        "refusal_accuracy": 1.0,
+        "sql_safety": 1.0,
+        "sql_execution_success": 1.0,
+        "router_accuracy": 1.0,
+        "mode_accuracy": 1.0
+      },
+      "passed": true
+    },
+    {
+      "id": "metric-caliber-category-supplier-count",
+      "category": "metric_caliber",
+      "question": "各产品类别的供应商数量是多少？",
+      "expected_route": "STRUCTURED",
+      "actual_route": "STRUCTURED",
+      "expected_mode": "STRUCTURED",
+      "actual_mode": "STRUCTURED",
+      "answer": "云计算服务的供应商数量为5；安全服务的供应商数量为4；数据库的供应商数量为5；数据治理平台的供应商数量为6。",
+      "retrieved_chunk_ids": [],
+      "relevant_chunk_ids": [],
+      "citation_chunk_ids": [],
+      "generated_sql": "SELECT ps.category AS product_category, COUNT(DISTINCT sp.supplier_id) AS supplier_count FROM supplier_product sp JOIN product_services ps ON sp.product_id = ps.id GROUP BY ps.category LIMIT :limit",
+      "retrieval": {
+        "mrr": 0.0,
+        "recall_at_k": 1.0,
+        "precision_at_1": 1.0,
+        "evidence_hit": 1.0,
+        "false_recall": 0.0
+      },
+      "answer_metrics": {
+        "answer_keyword_recall": 1.0,
+        "answer_correctness": 1.0,
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0,
+        "refusal_accuracy": 1.0,
+        "sql_safety": 1.0,
+        "sql_execution_success": 1.0,
+        "router_accuracy": 1.0,
+        "mode_accuracy": 1.0
+      },
+      "passed": true
+    },
+    {
+      "id": "time-filter-h1-top-suppliers",
+      "category": "time_filter",
+      "question": "2026年上半年综合评分最高的三家供应商是谁？",
+      "expected_route": "STRUCTURED",
+      "actual_route": "STRUCTURED",
+      "expected_mode": "STRUCTURED",
+      "actual_mode": "STRUCTURED",
+      "answer": "星海数据科技有限公司的综合评分为94.0；云岚智算有限公司的综合评分为91.0；蓝穹安全科技有限公司的综合评分为90.0。",
+      "retrieved_chunk_ids": [],
+      "relevant_chunk_ids": [],
+      "citation_chunk_ids": [],
+      "generated_sql": "SELECT s.id AS supplier_id, s.canonical_name AS supplier, AVG(e.overall_score) AS overall_score FROM evaluations e JOIN suppliers s ON e.supplier_id = s.id WHERE e.evaluation_date >= :start_date AND e.evaluation_date <= :end_date GROUP BY s.id, s.canonical_name ORDER BY overall_score DESC LIMIT :limit",
+      "retrieval": {
+        "mrr": 0.0,
+        "recall_at_k": 1.0,
+        "precision_at_1": 1.0,
+        "evidence_hit": 1.0,
+        "false_recall": 0.0
+      },
+      "answer_metrics": {
+        "answer_keyword_recall": 1.0,
+        "answer_correctness": 1.0,
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0,
+        "refusal_accuracy": 1.0,
+        "sql_safety": 1.0,
+        "sql_execution_success": 1.0,
+        "router_accuracy": 1.0,
+        "mode_accuracy": 1.0
+      },
+      "passed": true
+    },
+    {
+      "id": "no-answer-unknown-patent",
+      "category": "no_answer",
+      "question": "火星量子传送门专利编号是什么？",
+      "expected_route": "UNSTRUCTURED",
+      "actual_route": "UNSTRUCTURED",
+      "expected_mode": "NO_ANSWER",
+      "actual_mode": "NO_ANSWER",
+      "answer": "现有数据和文档中没有足够证据回答该问题。",
+      "retrieved_chunk_ids": [],
+      "relevant_chunk_ids": [],
+      "citation_chunk_ids": [],
+      "generated_sql": null,
+      "retrieval": {
+        "mrr": 0.0,
+        "recall_at_k": 1.0,
+        "precision_at_1": 1.0,
+        "evidence_hit": 1.0,
+        "false_recall": 0.0
+      },
+      "answer_metrics": {
+        "answer_keyword_recall": 1.0,
+        "answer_correctness": 1.0,
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0,
+        "refusal_accuracy": 1.0,
+        "sql_safety": 1.0,
+        "sql_execution_success": 1.0,
+        "router_accuracy": 1.0,
+        "mode_accuracy": 1.0
+      },
+      "passed": true
+    },
+    {
+      "id": "wrong-premise-stellar-patent",
+      "category": "wrong_premise",
+      "question": "星海数科是否已经获得火星量子传送专利？",
+      "expected_route": "UNSTRUCTURED",
+      "actual_route": "UNSTRUCTURED",
+      "expected_mode": "NO_ANSWER",
+      "actual_mode": "NO_ANSWER",
+      "answer": "现有数据和文档中没有足够证据回答该问题。",
+      "retrieved_chunk_ids": [],
+      "relevant_chunk_ids": [],
+      "citation_chunk_ids": [],
+      "generated_sql": null,
+      "retrieval": {
+        "mrr": 0.0,
+        "recall_at_k": 1.0,
+        "precision_at_1": 1.0,
+        "evidence_hit": 1.0,
+        "false_recall": 0.0
+      },
+      "answer_metrics": {
+        "answer_keyword_recall": 1.0,
+        "answer_correctness": 1.0,
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0,
+        "refusal_accuracy": 1.0,
+        "sql_safety": 1.0,
+        "sql_execution_success": 1.0,
+        "router_accuracy": 1.0,
+        "mode_accuracy": 1.0
+      },
+      "passed": true
+    }
+  ],
+  "generated_at": "2026-07-15T21:09:23.345495+00:00"
+}

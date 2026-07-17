@@ -1,0 +1,11 @@
+version: "1.0"
+bm25:
+  k1: 1.5
+  b: 0.75
+vector:
+  dimensions: 256
+fusion:
+  rrf_k: 60
+candidate_pool: 20
+top_k: 5
+min_score: 0.05
